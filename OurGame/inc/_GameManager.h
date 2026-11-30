@@ -38,6 +38,16 @@ class _GameManager
         void doGameplay(float);
         void update();
 
+        // Two collision functions - Kyle
+        bool checkCollision(float x, float z, float radius);        // Checks all obstacles in a level
+        bool checkObstacleCollision(_Model* obstacle, float x, float z, float radius);  // Checks individual obstacles
+        
+        void resetEnemyPositions();
+        int enemyLevelID = 0;   // Remembers level enemies were last initialized for - Kyle
+
+        bool checkEnemyCollision(_Enemy* current, float x, float z, float minDistance);
+
+
         bool gameActive = true;
 
         enum {titlePage, mainMenu, levelSelect, howToPlay, paused, gameBG};

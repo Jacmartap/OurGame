@@ -6,6 +6,8 @@
 
 #define numActions 4
 
+class _GameManager;
+
 class _Enemy
 {
 public:
@@ -13,7 +15,8 @@ public:
 	~_Enemy();
 
 	void initEnms(const char*, const char*, int); // Model Path, Skin Path Trigger
-	void update(float, vec3&, vec3&);		  // Timer, Pos, Player Pos
+	//void update(float, vec3&, vec3&);		  // Timer, Pos, Player Pos
+	void update(float deltaT, vec3& playerPos, _GameManager* gm);	// Changed update enemy for enemy logic - Kyle
 	void drawEnms(float);						  // Timer
 
 	_Anim3D Enms[numActions];
@@ -28,5 +31,10 @@ public:
 	bool active = false;
 
 	int actionTrigger = IDLE;
+
+	// Attack duration controls for enemies - Kyle
+	float attackTimer = 0.0f;
+	float attackDuration = 4.0f;
+	bool isAttacking = false;
 };
 

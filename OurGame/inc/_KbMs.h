@@ -18,7 +18,8 @@ public:
 	void keyPressed(_SkyBox*);
 	void keyPressed(_Camera*);
 	void keyPressed(_PRLX*);
-	void keyPressed(_Player*, _Camera*, float);   // Altered one last time - Jacob
+	//void keyPressed(_Player*, _Camera*, float);   // Altered one last time - Jacob
+	void keyPressed(_Player*, _Camera*, _GameManager*, float);	// Altered for collision - Kyle
 	void keyPressed(_Camera* cm, float deltaT);
 	void keyPressed(_GameManager* m);
 	void keyUp();

@@ -73,7 +73,8 @@
             GM->myEnms[i].initEnms("models/Zombie/Zombie_Attack.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].ATTACK);
             GM->myEnms[i].initEnms("models/Zombie/Zombie_Die.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].DIE);
 
-            GM->myEnms[i].actionTrigger = (2);
+            //GM->myEnms[i].actionTrigger = (2);
+            GM->myEnms[i].actionTrigger = GM->myEnms[i].IDLE;
         }
     
         myLight->setLight(GL_LIGHT0);
@@ -136,7 +137,7 @@
             myCam->SetupCam();
             myCam->rotateXY();
 
-            myKbMs->keyPressed(GM->exoMan, myCam, deltaT);
+            myKbMs->keyPressed(GM->exoMan, myCam, GM, deltaT); // Added GM input for obstacle collision - Kyle
         }
 
         myLight->placeLight();                  // Lighting gets placed - Jacob

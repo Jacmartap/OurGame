@@ -136,7 +136,7 @@ void _KbMs::keyPressed(_PRLX* prlx)
 
 }
 
-void _KbMs::keyPressed(_Player* mdl, _Camera* cm, float deltaT)   // Ok, for real, this is the absolute final version - Jacob
+void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT)   // Ok, for real, this is the absolute final version - Jacob
 {
 	float yawRotation = cm->rot.x * PI / 180.0;
 
@@ -173,18 +173,45 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, float deltaT)   // Ok, for rea
 		zPos -= rightZ;
 	}
 
-	float length = sqrt( pow(xPos, 2) + pow(zPos, 2) );
+	float length = sqrt(pow(xPos, 2) + pow(zPos, 2));
 
 	if (length > 0)
 	{
 		//mdl->ActionTrigger = mdl->RUN;
 		mdl->setMovementAction(mdl->RUN);	// Animation Control - Kyle
 
+		
 		xPos /= length;
 		zPos /= length;
 
+		/*
 		mdl->pos.x += xPos * deltaT * 4.0;
 		mdl->pos.z += zPos * deltaT * 4.0;
+		*/
+
+		// Changed movement to account for obstacle collisions - Kyle
+		float speed = 4.0f;
+
+		float moveX = xPos * deltaT * speed;
+		float moveZ = zPos * deltaT * speed;
+
+		float playerRadius = 0.45f;
+
+		// Check X movement independently
+		float newX = mdl->pos.x + moveX;
+
+		if (!gm->checkCollision(newX, mdl->pos.z, playerRadius))
+		{
+			mdl->pos.x = newX;
+		}
+
+		// Check Z movement independently
+		float newZ = mdl->pos.z + moveZ;
+
+		if (!gm->checkCollision(mdl->pos.x, newZ, playerRadius))
+		{
+			mdl->pos.z = newZ;
+		}
 
 		mdl->rot.y = atan2(xPos, zPos) * 180.0 / PI;
 	}
@@ -193,7 +220,17 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, float deltaT)   // Ok, for rea
 		//mdl->ActionTrigger = mdl->IDLE;
 		mdl->setMovementAction(mdl->IDLE);	// Animation Control
 	}
+
+	if (length > 0)
+	{
+
+
+
+	}
+
+
 }
+
 
 void _KbMs::keyPressed(_Camera* cm, float deltaT)   // Old camera function kept the same - Jacob
 {
