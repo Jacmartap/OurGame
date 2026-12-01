@@ -48,6 +48,11 @@ public:
 	bool left = false;          //
 	bool right = false;         //
 
+	bool needsReset = FALSE;
+
+	float lastCentX;
+	float lastCentY;
+
 private:
 
 protected:

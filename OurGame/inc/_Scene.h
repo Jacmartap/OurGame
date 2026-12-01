@@ -53,6 +53,8 @@ class _Scene
     void mouseMapping(int x, int y);
     vec3 mouse;
 
+    int lastGameState = GM->LANDING;
+
 private:
          
 

@@ -341,8 +341,6 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 {
     if (gameActive == true)
     {
-        ShowCursor(FALSE);
-
         mySky->drawSkyBox();
 
         // Initialize enemy positions when entering a different level

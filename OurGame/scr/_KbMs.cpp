@@ -412,34 +412,44 @@ void _KbMs::mouseMove(_Camera* cm, double x, double y)   // The new version of m
 {
 	if (isMsRotate)
 	{
-		HWND Window = GetActiveWindow();   // To interact with the window - Jacob
-		RECT WindowCoords;                 // To determine the edges of the window - Jacob
-
-		GetClientRect(Window, &WindowCoords);
-
-		int prevMx = WindowCoords.right / 2;
-		int prevMy = WindowCoords.bottom / 2;
-
-		cm->rot.x += (x - prevMx) / 10;
-		cm->rot.y += (y - prevMy) / 10;
-
-		if (cm->rot.y < 0)
+		if (_KbMs::needsReset == TRUE)
 		{
-			cm->rot.y = 0;
+			SetCursorPos(lastCentX, lastCentY);
+			_KbMs::needsReset = FALSE;
 		}
-		
-		if (cm->rot.y > 85)
-		{
-			cm->rot.y = 85;
+		else {
+			HWND Window = GetActiveWindow();   // To interact with the window - Jacob
+			RECT WindowCoords;                 // To determine the edges of the window - Jacob
+
+			GetClientRect(Window, &WindowCoords);
+
+			int prevMx = WindowCoords.right / 2;
+			int prevMy = WindowCoords.bottom / 2;
+
+			cm->rot.x += (x - prevMx) / 10;
+			cm->rot.y += (y - prevMy) / 10;
+
+			if (cm->rot.y < 0)
+			{
+				cm->rot.y = 0;
+			}
+
+			if (cm->rot.y > 85)
+			{
+				cm->rot.y = 85;
+			}
+
+			cm->rotateXY();
+
+			POINT windowCenter = { prevMx, prevMy };
+
+			ClientToScreen(Window, &windowCenter);
+
+			SetCursorPos(windowCenter.x, windowCenter.y);
+
+			lastCentX = windowCenter.x;
+			lastCentY = windowCenter.y;
 		}
-
-		cm->rotateXY();
-
-		POINT windowCenter = {prevMx, prevMy};
-		
-		ClientToScreen(Window, &windowCenter);
-		
-		SetCursorPos(windowCenter.x, windowCenter.y);
 	}
 }
 

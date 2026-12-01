@@ -108,6 +108,45 @@
     {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Clear color and depth
 
+        if (lastGameState != GM->currentState)
+        {
+            if (GM->currentState == GM->IN_GAME)
+            {
+                ShowCursor(FALSE);
+
+                if (ShowCursor(FALSE) >= 0)
+                {
+                   while (ShowCursor(FALSE) >= 0)
+                   {
+                        ShowCursor(FALSE);
+                   }
+                }
+            }
+            else
+            {
+                ShowCursor(TRUE);
+
+                if (ShowCursor(TRUE) < 0)
+                {
+                    while (ShowCursor(TRUE) < 0)
+                    {
+                        ShowCursor(TRUE);
+                    }
+                }
+            }
+
+            if (lastGameState == GM->PAUSED_GAME && GM->currentState == GM->IN_GAME)
+            {
+                myKbMs->needsReset = TRUE;
+            }
+            else
+            {
+                myKbMs->needsReset = FALSE;
+            }
+
+            lastGameState = GM->currentState;
+        }
+
         float aspectRatio = (GLfloat)dimX / (GLfloat)dimY; // To maintain graphics in size
 
         auto currentTime = chrono::steady_clock::now();
@@ -312,6 +351,3 @@
 
         gluUnProject(winX, winY, winZ, modelViewM, projectionM, viewPort, &mouse.x, &mouse.y, &mouse.z);
     }
-
-
-
