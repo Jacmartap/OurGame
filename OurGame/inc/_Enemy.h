@@ -36,5 +36,7 @@ public:
 	float attackTimer = 0.0f;
 	float attackDuration = 4.0f;
 	bool isAttacking = false;
+
+	float aggroDistance = 8.0f; // Distance that enemies will start chasing player
 };
 

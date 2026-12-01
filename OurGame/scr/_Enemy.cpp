@@ -41,7 +41,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     float attackDistance = 1.5f;
     float moveSpeed = 2.0f;
 
-    // Finish an attack before chasing again
+    // Finish an attack before changing behavior
     if (isAttacking)
     {
         attackTimer += deltaT;
@@ -56,8 +56,27 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         }
     }
 
-    // Start attacking when close enough
-    if (distance <= attackDistance)
+
+    // ---------------------------------
+    // AGGRO CHECK
+    // ---------------------------------
+
+    if (distance > aggroDistance)   // No aggro if player is out of aggro distance
+    {
+        if (actionTrigger != IDLE)
+        {
+            actionTrigger = IDLE;
+            Enms[IDLE].resetAnimation();
+        }
+
+        return;
+    }
+
+
+    // ---------------------------------
+    // ATTACK PLAYER
+    // ---------------------------------
+    if (distance <= attackDistance) // Start attacking when in attack distance range
     {
         isAttacking = true;
         attackTimer = 0.0f;
@@ -67,6 +86,10 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
         return;
     }
+
+    // ---------------------------------
+    // CHASE PLAYER
+    // ---------------------------------
 
     // Switch to running animation
     if (actionTrigger != RUN)
@@ -82,7 +105,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     rot.y = atan2f(dx, dz) * 180.0f / PI;
 
     // ---------------------------------
-    // ENEMY SEPARATION
+    // ENEMY SEPARATION (so enemies can't walk inside eachother)
     // ---------------------------------
 
     float avoidX = 0.0f;
