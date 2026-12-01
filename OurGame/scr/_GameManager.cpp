@@ -72,7 +72,7 @@ void _GameManager::initMenu()
     pausePopup->initQuad("images/PausePop_Up.png");
 
     menuButtons[0].sprite.initQuad("images/ButtonStart.png");
-    menuButtons[0].xPos = 0;
+    menuButtons[0].xPos = -0.05;
     menuButtons[0].yPos = 0.6;
     menuButtons[0].zPos = 7.58002;
     menuButtons[0].width = 0.5;
@@ -81,7 +81,7 @@ void _GameManager::initMenu()
 
 
     menuButtons[1].sprite.initQuad("images/ButtonHelp.png");
-    menuButtons[1].xPos = 0;
+    menuButtons[1].xPos = -0.05;
     menuButtons[1].yPos = 0.0;
     menuButtons[1].zPos = 7.58003;
     menuButtons[1].width = 0.5;
@@ -90,7 +90,7 @@ void _GameManager::initMenu()
 
 
     menuButtons[2].sprite.initQuad("images/ButtonExit.png");
-    menuButtons[2].xPos = 0;
+    menuButtons[2].xPos = -0.05;
     menuButtons[2].yPos = -0.6;
     menuButtons[2].zPos = 7.58004;
     menuButtons[2].width = 0.5;
@@ -134,20 +134,24 @@ void _GameManager::activateMenu(float x, float y, float deltaT)     // Altered t
     switch(currentState)
     {
         case LANDING:
+            gameActive = false;
             titleScreen->drawBkGrnd(x, y);
         break;
 
         case MAIN_MENU:
+            gameActive = false;
             menuScreen->drawBkGrnd(x, y);
             drawButtons(menuButtons);
         break;
 
         case LEVEL_SELECT:
+            gameActive = false;
             levelSelectScreen->drawBkGrnd(x, y);
             drawButtons(selectButtons);
             break;
 
         case HOW_TO_PLAY:
+            gameActive = false;
             howToPlayScreen->drawBkGrnd(x, y);
         break;
 
@@ -267,7 +271,6 @@ void _GameManager::update()     // Altered to use the new button collision - Jac
             
             break;
     }
-    
 }
 //////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -293,7 +296,9 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[2].pos = { 1.0, 0.0, -12.0 };
 
         for (int i = 0; i < 3; i++)
+        {
             myEnms[i].active = true;
+        }
     }
     else if (levelID == 2)
     {
@@ -303,7 +308,9 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[3].pos = { -7.0, 0.0, -16.0 };
 
         for (int i = 0; i < 4; i++)
+        {
             myEnms[i].active = true;
+        }
     }
     else if (levelID == 3)
     {
@@ -314,7 +321,9 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[4].pos = { 9.5, 0.0, 1.0 };
 
         for (int i = 0; i < 5; i++)
+        {
             myEnms[i].active = true;
+        }
     }
 
     // Reset enemy animations and rotations
@@ -342,11 +351,9 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             resetEnemyPositions();
         }
 
-
         glPushMatrix();                         // Start grouping matrix
         exoMan->drawPlayer(deltaT);
         glPopMatrix();                          // End grouping matrix
-        
 
         // Draw the selected level
         if (levelID == 1)
@@ -356,26 +363,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             lv1crate1->drawModel();
             lv1crate2->drawModel();
             lv1crate3->drawModel();
-            glPopMatrix();        
-
-            // Commented all of the draw enemy code in doGameplay - Kyle
-            /*
-            glPushMatrix();
-            glTranslatef(1.0, 0.0, -7.5);
-            myEnms[0].drawEnms(deltaT);
             glPopMatrix();
-            
-
-            glPushMatrix();
-            glTranslatef(1.5, 0.0, -7.5);
-            myEnms[1].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(1.0, 0.0, -12.0);
-            myEnms[2].drawEnms(deltaT);
-            glPopMatrix();
-            */
         }
         else if (levelID == 2)
         {
@@ -388,28 +376,6 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             lv2crate2->drawModel();
             lv2crate3->drawModel();
             glPopMatrix();
-
-            /*
-            glPushMatrix();
-            glTranslatef(10.0, 0.0, -1.0);
-            myEnms[0].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(-2.0, 0.0, -8.5);
-            myEnms[1].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(5.0, 0.0, -16.0);
-            myEnms[2].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(-7.0, 0.0, -16.0);
-            myEnms[2].drawEnms(deltaT);
-            glPopMatrix();
-            */
         }
         else if (levelID == 3)
         {
@@ -424,33 +390,6 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             lv3crate4->drawModel();
             lv3crate5->drawModel();
             glPopMatrix();
-
-            /*
-            glPushMatrix();
-            glTranslatef(-6.0, 0.0, -1.0);
-            myEnms[0].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(-3.0, 0.0, -3.0);
-            myEnms[1].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(0.0, 0.0, -14.0);
-            myEnms[2].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(-6.0, 0.0, -18.0);
-            myEnms[3].drawEnms(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            glTranslatef(9.5, 0.0, 1.0);
-            myEnms[4].drawEnms(deltaT);
-            glPopMatrix();
-            */
         }
 
         // Update and draw all active enemies
@@ -476,8 +415,6 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
 
 
-
-
 ////////////////////////////////// COLLISION RELATED LOGIC ////////////////////////////////////
 bool _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, float radius)
 {
@@ -495,11 +432,8 @@ bool _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, fl
     float localZ = dx * sinA + dz * cosA;
 
     // Find closest point on the crate's unrotated box
-    float closestX = fmaxf(-obstacle->scale.x,
-        fminf(localX, obstacle->scale.x));
-
-    float closestZ = fmaxf(-obstacle->scale.z,
-        fminf(localZ, obstacle->scale.z));
+    float closestX = fmaxf(-obstacle->scale.x, fminf(localX, obstacle->scale.x));
+    float closestZ = fmaxf(-obstacle->scale.z, fminf(localZ, obstacle->scale.z));
 
     float diffX = localX - closestX;
     float diffZ = localZ - closestZ;
@@ -517,7 +451,6 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv1crate2, x, z, radius)) return true;
         if (checkObstacleCollision(lv1crate3, x, z, radius)) return true;
     }
-
     else if (levelID == 2)
     {
         if (checkObstacleCollision(lv2wall1, x, z, radius)) return true;
@@ -528,7 +461,6 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv2crate2, x, z, radius)) return true;
         if (checkObstacleCollision(lv2crate3, x, z, radius)) return true;
     }
-
     else if (levelID == 3)
     {
         if (checkObstacleCollision(lv3wall1, x, z, radius)) return true;
@@ -557,7 +489,9 @@ bool _GameManager::checkEnemyCollision(_Enemy* current, float x, float z, float 
             float distanceSquared = dx * dx + dz * dz;
 
             if (distanceSquared < minDistance * minDistance)
+            {
                 return true;
+            }
         }
     }
 

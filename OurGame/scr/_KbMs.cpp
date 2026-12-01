@@ -456,9 +456,9 @@ void _KbMs::keyPressed(_GameManager* m)
 		}
 		else if (m->currentState == m->PAUSED_GAME)
 		{
-			exit(0);
+			m->currentState = m->MAIN_MENU;
+			m->currentScreen = m->mainMenu;
 		}
-
 
 		break;
 

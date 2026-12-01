@@ -89,7 +89,7 @@ class _GameManager
 
         bool mouseClicked = false;
 
-        int levelID = 3;    // Determines what objects to use and where to place them - Jacob
+        int levelID = 1;    // Determines what objects to use and where to place them - Jacob
 
         ///////////////////////////////////////// Level 1 /////////////////////////////////////////////////
         _Model* lv1floor = new _Model(0.0, -3.1, -9.0, 10.0, 3.0, 10.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);

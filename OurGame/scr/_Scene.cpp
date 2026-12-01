@@ -28,50 +28,50 @@
 
         GM->mySky->initSkyBox();
 
-        GM->mySky->myTex[0].loadTexture("images/nz.png"); // Front
-        GM->mySky->myTex[1].loadTexture("images/pz.png"); // Back
-        GM->mySky->myTex[2].loadTexture("images/py.png"); // Top
-        GM->mySky->myTex[3].loadTexture("images/ny.png"); // Bottom
-        GM->mySky->myTex[4].loadTexture("images/nx.png"); // Left
-        GM->mySky->myTex[5].loadTexture("images/px.png"); // Right
+        GM->mySky->myTex[0].loadTexture("images/nzQ.png"); // Front
+        GM->mySky->myTex[1].loadTexture("images/pzQ.png"); // Back
+        GM->mySky->myTex[2].loadTexture("images/pyQ.png"); // Top
+        GM->mySky->myTex[3].loadTexture("images/nyQ.png"); // Bottom
+        GM->mySky->myTex[4].loadTexture("images/nxQ.png"); // Left
+        GM->mySky->myTex[5].loadTexture("images/pxQ.png"); // Right
 
         myCam->camInit();
 
-        GM->exoMan->initPlayer("models/Player/Player_Idle.fbx", "models/Player/BODY_Diffuse.png","models/Player/EXO_diffuse.png", GM->exoMan->IDLE);        // The new player models, and floor + crates
-        GM->exoMan->initPlayer("models/Player/Player_Run.fbx", "models/Player/BODY_Diffuse.png", "models/Player/EXO_diffuse.png", GM->exoMan->RUN);
-        GM->exoMan->initPlayer("models/Player/Player_Punch.fbx", "models/Player/BODY_Diffuse.png", "models/Player/EXO_diffuse.png", GM->exoMan->PUNCH);
-        GM->exoMan->initPlayer("models/Player/Player_Defeat.fbx", "models/Player/BODY_Diffuse.png", "models/Player/EXO_diffuse.png", GM->exoMan->DEFEAT);
+        GM->exoMan->initPlayer("models/Player/Player_Idle.fbx", "models/Player/BODY_DiffuseQ.png","models/Player/EXO_diffuseQ.png", GM->exoMan->IDLE);        // The new player models, and floor + crates
+        GM->exoMan->initPlayer("models/Player/Player_Run.fbx", "models/Player/BODY_DiffuseQ.png", "models/Player/EXO_diffuseQ.png", GM->exoMan->RUN);
+        GM->exoMan->initPlayer("models/Player/Player_Punch.fbx", "models/Player/BODY_DiffuseQ.png", "models/Player/EXO_diffuseQ.png", GM->exoMan->PUNCH);
+        GM->exoMan->initPlayer("models/Player/Player_Defeat.fbx", "models/Player/BODY_DiffuseQ.png", "models/Player/EXO_diffuseQ.png", GM->exoMan->DEFEAT);
 
-        GM->lv1floor->initModel("images/floor.jpg");
-        GM->lv1crate1->initModel("images/crate.png");
-        GM->lv1crate2->initModel("images/crate.png");
-        GM->lv1crate3->initModel("images/crate.png");
+        GM->lv1floor->initModel("images/floorQ.png");
+        GM->lv1crate1->initModel("images/crateQ.png");
+        GM->lv1crate2->initModel("images/crateQ.png");
+        GM->lv1crate3->initModel("images/crateQ.png");
 
-        GM->lv2floor->initModel("images/floor.jpg");
-        GM->lv2wall1->initModel("images/wall.jpg");
-        GM->lv2wall2->initModel("images/wall.jpg");
-        GM->lv2wall3->initModel("images/wall.jpg");
-        GM->lv2crate1->initModel("images/crate.png");
-        GM->lv2crate2->initModel("images/crate.png");
-        GM->lv2crate3->initModel("images/crate.png");
+        GM->lv2floor->initModel("images/floorQ.png");
+        GM->lv2wall1->initModel("images/wallQ.png");
+        GM->lv2wall2->initModel("images/wallQ.png");
+        GM->lv2wall3->initModel("images/wallQ.png");
+        GM->lv2crate1->initModel("images/crateQ.png");
+        GM->lv2crate2->initModel("images/crateQ.png");
+        GM->lv2crate3->initModel("images/crateQ.png");
 
-        GM->lv3floor->initModel("images/floor.jpg");
-        GM->lv3wall1->initModel("images/wall.jpg");
-        GM->lv3wall2->initModel("images/wall.jpg");
-        GM->lv3wall3->initModel("images/wall.jpg");
-        GM->lv3crate1->initModel("images/crate.png");
-        GM->lv3crate2->initModel("images/crate.png");
-        GM->lv3crate3->initModel("images/crate.png");
-        GM->lv3crate4->initModel("images/crate.png");
-        GM->lv3crate5->initModel("images/crate.png");
+        GM->lv3floor->initModel("images/floorQ.png");
+        GM->lv3wall1->initModel("images/wallQ.png");
+        GM->lv3wall2->initModel("images/wallQ.png");
+        GM->lv3wall3->initModel("images/wallQ.png");
+        GM->lv3crate1->initModel("images/crateQ.png");
+        GM->lv3crate2->initModel("images/crateQ.png");
+        GM->lv3crate3->initModel("images/crateQ.png");
+        GM->lv3crate4->initModel("images/crateQ.png");
+        GM->lv3crate5->initModel("images/crateQ.png");
     
                                           //Ignoring the zombies just for now - Jacob
         for (int i = 0; i < numEnms; i++)
         {
-            GM->myEnms[i].initEnms("models/Zombie/Zombie_Idle.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].IDLE);
-            GM->myEnms[i].initEnms("models/Zombie/Zombie_Running.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].RUN);
-            GM->myEnms[i].initEnms("models/Zombie/Zombie_Attack.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].ATTACK);
-            GM->myEnms[i].initEnms("models/Zombie/Zombie_Die.fbx", "models/Zombie/BODY_Diffuse.png", GM->myEnms[i].DIE);
+            GM->myEnms[i].initEnms("models/Zombie/Zombie_Idle.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].IDLE);
+            GM->myEnms[i].initEnms("models/Zombie/Zombie_Running.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].RUN);
+            GM->myEnms[i].initEnms("models/Zombie/Zombie_Attack.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].ATTACK);
+            GM->myEnms[i].initEnms("models/Zombie/Zombie_Die.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].DIE);
 
             //GM->myEnms[i].actionTrigger = (2);
             GM->myEnms[i].actionTrigger = GM->myEnms[i].IDLE;

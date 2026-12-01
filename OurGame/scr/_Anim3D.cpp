@@ -43,7 +43,7 @@ void _Anim3D::modelInit(const char* fileName, GLuint ID) {
         return;
     }
 
-    cout << "Model Loaded" << endl;
+    cout << ".";
 
     // --- Generate VBOs for each Mesh ---
     meshVBOs.resize(scene->mNumMeshes);
