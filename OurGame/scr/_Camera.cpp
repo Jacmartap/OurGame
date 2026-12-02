@@ -24,39 +24,28 @@ void _Camera::camInit()
 	rot.y = 0;
 	rot.z = 0;
 
-	//distance = sqrt(pow((des.x - eye.x), 2) + pow((des.x - eye.x), 2) + pow((des.y - eye.y), 2) + pow((des.z - eye.z), 2));
-
-
-
-
-
 	distance = sqrt(pow(des.x - eye.x, 2) + pow(des.y - eye.y, 2) + pow(des.z - eye.z, 2));
 }
 
-void _Camera::camReset()
+void _Camera::camReset()	// Now identical to camInit()
 {
 	eye.x = 0;
-	eye.y = 0;
-	eye.z = 10;
-	
+	eye.y = 2;
+	eye.z = 6;
+
 	des.x = 0;
 	des.y = 0;
 	des.z = 0;
-	
+
 	up.x = 0;
 	up.y = 1;
 	up.z = 0;
-	
+
 	step = 0.5;
 
 	rot.x = 0;
 	rot.y = 0;
 	rot.z = 0;
-	
-	//distance = sqrt(pow((des.x - eye.x), 2) + pow((des.x - eye.x), 2) + pow((des.y - eye.y), 2) + pow((des.z - eye.z), 2));
-
-
-
 
 	distance = sqrt(pow(des.x - eye.x, 2) + pow(des.y - eye.y, 2) + pow(des.z - eye.z, 2));
 }

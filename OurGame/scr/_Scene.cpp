@@ -135,7 +135,7 @@
                 }
             }
 
-            if (lastGameState == GM->PAUSED_GAME && GM->currentState == GM->IN_GAME)
+            if ((lastGameState == GM->PAUSED_GAME || lastGameState == GM->LEVEL_SELECT) && GM->currentState == GM->IN_GAME)
             {
                 myKbMs->needsReset = TRUE;
             }
@@ -183,7 +183,7 @@
 
         GM->activateMenu(dimX, dimY, deltaT);
 
-        GM->update();
+        GM->update(myCam);
     }
 
     int _Scene::WndMsg(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
