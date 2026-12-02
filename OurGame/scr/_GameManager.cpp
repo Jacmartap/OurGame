@@ -480,6 +480,11 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv1crate1, x, z, radius)) return true;
         if (checkObstacleCollision(lv1crate2, x, z, radius)) return true;
         if (checkObstacleCollision(lv1crate3, x, z, radius)) return true;
+
+        if (checkObstacleCollision(lv1InvWall1, x, z, radius)) return true;
+        if (checkObstacleCollision(lv1InvWall2, x, z, radius)) return true;
+        if (checkObstacleCollision(lv1InvWall3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv1InvWall4, x, z, radius)) return true;
     }
     else if (levelID == 2)
     {
@@ -490,6 +495,11 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv2crate1, x, z, radius)) return true;
         if (checkObstacleCollision(lv2crate2, x, z, radius)) return true;
         if (checkObstacleCollision(lv2crate3, x, z, radius)) return true;
+
+        if (checkObstacleCollision(lv2InvWall1, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2InvWall2, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2InvWall3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2InvWall4, x, z, radius)) return true;
     }
     else if (levelID == 3)
     {
@@ -502,6 +512,11 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv3crate3, x, z, radius)) return true;
         if (checkObstacleCollision(lv3crate4, x, z, radius)) return true;
         if (checkObstacleCollision(lv3crate5, x, z, radius)) return true;
+
+        if (checkObstacleCollision(lv3InvWall1, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3InvWall2, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3InvWall3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3InvWall4, x, z, radius)) return true;
     }
 
     return false;
