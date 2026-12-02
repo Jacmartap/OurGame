@@ -433,7 +433,7 @@ void _KbMs::mouseMove(_Camera* cm, double x, double y)   // The new version of m
 			int lastMx = WindowCoords.right / 2;
 			int lastMy = WindowCoords.bottom / 2;
 
-			cm->rot.x += (x - lastMx) / 10;
+			cm->rot.x -= (x - lastMx) / 10;
 			cm->rot.y += (y - lastMy) / 10;
 
 			if (cm->rot.y < 0)

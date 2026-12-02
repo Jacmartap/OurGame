@@ -45,6 +45,6 @@ public:
 	void beginDeath();
 	bool isDead = false;
 	float deathTimer = 0.0f;
-	float deathDuration = 2.0f;
+	float deathDuration = 2.9f;
 };
 
