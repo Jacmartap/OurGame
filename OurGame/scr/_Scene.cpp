@@ -46,6 +46,10 @@
         GM->lv1crate1->initModel("images/crateQ.png");
         GM->lv1crate2->initModel("images/crateQ.png");
         GM->lv1crate3->initModel("images/crateQ.png");
+        GM->lv1InvWall1->initModel("images/blank.png");
+        GM->lv1InvWall2->initModel("images/blank.png");
+        GM->lv1InvWall3->initModel("images/blank.png");
+        GM->lv1InvWall4->initModel("images/blank.png");
 
         GM->lv2floor->initModel("images/floorQ.png");
         GM->lv2wall1->initModel("images/wallQ.png");
@@ -54,6 +58,10 @@
         GM->lv2crate1->initModel("images/crateQ.png");
         GM->lv2crate2->initModel("images/crateQ.png");
         GM->lv2crate3->initModel("images/crateQ.png");
+        GM->lv2InvWall1->initModel("images/blank.png");
+        GM->lv2InvWall2->initModel("images/blank.png");
+        GM->lv2InvWall3->initModel("images/blank.png");
+        GM->lv2InvWall4->initModel("images/blank.png");
 
         GM->lv3floor->initModel("images/floorQ.png");
         GM->lv3wall1->initModel("images/wallQ.png");
@@ -64,6 +72,10 @@
         GM->lv3crate3->initModel("images/crateQ.png");
         GM->lv3crate4->initModel("images/crateQ.png");
         GM->lv3crate5->initModel("images/crateQ.png");
+        GM->lv3InvWall1->initModel("images/blank.png");
+        GM->lv3InvWall2->initModel("images/blank.png");
+        GM->lv3InvWall3->initModel("images/blank.png");
+        GM->lv3InvWall4->initModel("images/blank.png");
     
                                           //Ignoring the zombies just for now - Jacob
         for (int i = 0; i < numEnms; i++)
