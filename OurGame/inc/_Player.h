@@ -49,5 +49,7 @@ public:
 	float punchHitTime = 0.5f;
 	bool punchHitChecked = false;
 	float punchElapsed = 0.0f;
+
+	void resetPlayer();	// so player doesn't stay dead after reloading level - Kyle
 };
 

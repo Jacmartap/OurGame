@@ -44,6 +44,8 @@ class _GameManager
         bool checkCollision(float x, float z, float radius);        // Checks all obstacles in a level
         bool checkObstacleCollision(_Model* obstacle, float x, float z, float radius);  // Checks individual obstacles
         
+        void playerPunch(_Player* player);
+
         void resetEnemyPositions();
         void resetPlayerPosition();     // Resets player at every level beginning - Jacob
         

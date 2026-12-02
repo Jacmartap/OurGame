@@ -95,6 +95,8 @@ void _Player::die()
 
     isLive = false;
 
+    playerSounds->playSnd("sounds/Wood Hit Metal Crash.mp3");
+
     ActionTrigger = DEFEAT;
     ActionTimer = 0.0f;
     ActionDuration = 0.0f;
@@ -117,4 +119,19 @@ bool _Player::updatePunch(float deltaT)
     }
 
     return false;
+}
+
+void _Player::resetPlayer()
+{
+    isLive = true;
+
+    ActionTrigger = IDLE;
+    ActionTimer = 0.0f;
+    ActionDuration = 0.0f;
+    isActionActive = false;
+
+    punchElapsed = 0.0f;
+    punchHitChecked = false;
+
+    myPlayer[IDLE].resetAnimation();
 }
