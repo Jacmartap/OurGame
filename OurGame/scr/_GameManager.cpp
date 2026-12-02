@@ -171,7 +171,7 @@ void _GameManager::activateMenu(float x, float y, float deltaT)     // Altered t
 }
 
 
-void _GameManager::update()     // Altered to use the new button collision - Jacob
+void _GameManager::update(_Camera* c)     // Altered to use the new button collision, also takes cam now - Jacob
 {
     for (int i = 0; i < menuButtons.size(); i++)
     {
@@ -244,21 +244,36 @@ void _GameManager::update()     // Altered to use the new button collision - Jac
 
            break;
 
-        case LEVEL_SELECT:
+        case LEVEL_SELECT:                                              // Resets happen here now - Jacob
             if (mouseClicked && buttonColliding(0, selectButtons))
             {
                 levelID = 1;
                 currentState = IN_GAME;
+                
+                resetPlayerPosition();
+                resetEnemyPositions();
+                
+                placeCameraBack(c);
             }
             else if (mouseClicked && buttonColliding(1, selectButtons))
             {
                 levelID = 2;
                 currentState = IN_GAME;
+                
+                resetPlayerPosition();
+                resetEnemyPositions();
+
+                placeCameraBack(c);
             }
             else if (mouseClicked && buttonColliding(2, selectButtons)) 
             {
                 levelID = 3;
                 currentState = IN_GAME;
+                
+                resetPlayerPosition();
+                resetEnemyPositions();
+
+                placeCameraBack(c);
             }
 
             mouseClicked = false;
@@ -332,8 +347,31 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[i].rot.y = 0.0f;
         myEnms[i].Enms[myEnms[i].IDLE].resetAnimation();
     }
+}
 
-    enemyLevelID = levelID;
+
+void _GameManager::resetPlayerPosition()    // Also should be above doGameplay() - Jacob
+{
+    exoMan->ActionTrigger = exoMan->IDLE;
+    
+    exoMan->pos = { 0.0, 0.0, 0.0 };
+    exoMan->rot = { 0.0, 180.0, 0.0 };
+
+    exoMan->ActionTrigger = 0;
+    
+    exoMan->ActionTimer = 0.0f;
+    exoMan->ActionDuration = 0.0f;
+    
+    exoMan->isActionActive = false;
+}
+
+
+void _GameManager::placeCameraBack(_Camera* c)    // Also should be above doGameplay() - Jacob
+{
+    c->camReset();
+    
+    c->des = exoMan->pos;
+    c->des.y += 2.0;
 }
 
 
@@ -342,12 +380,6 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
     if (gameActive == true)
     {
         mySky->drawSkyBox();
-
-        // Initialize enemy positions when entering a different level
-        if (enemyLevelID != levelID)
-        {
-            resetEnemyPositions();
-        }
 
         glPushMatrix();                         // Start grouping matrix
         exoMan->drawPlayer(deltaT);

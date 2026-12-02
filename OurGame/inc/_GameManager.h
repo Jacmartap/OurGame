@@ -8,6 +8,7 @@
 #include <_Quad.h>
 #include <_SkyBox.h>
 #include <_Sounds.h>
+#include <_Camera.h>
 #include <vector>
 
 #define numEnms 5
@@ -36,18 +37,19 @@ class _GameManager
         void initMenu();
         void activateMenu(float, float, float);
         void doGameplay(float);
-        void update();
+        
+        void update(_Camera*);
 
         // Two collision functions - Kyle
         bool checkCollision(float x, float z, float radius);        // Checks all obstacles in a level
         bool checkObstacleCollision(_Model* obstacle, float x, float z, float radius);  // Checks individual obstacles
         
         void resetEnemyPositions();
-        int enemyLevelID = 0;   // Remembers level enemies were last initialized for - Kyle
+        void resetPlayerPosition();     // Resets player at every level beginning - Jacob
+        
+        void placeCameraBack(_Camera*);     // Places camera back at every level beginning - Jacob
 
         bool checkEnemyCollision(_Enemy* current, float x, float z, float minDistance);
-
-
         bool gameActive = true;
 
         enum {titlePage, mainMenu, levelSelect, howToPlay, paused, gameBG};

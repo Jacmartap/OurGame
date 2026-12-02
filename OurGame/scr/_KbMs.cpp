@@ -332,6 +332,7 @@ void _KbMs::mouseEventDown(_Camera* cm, double x, double y)
 	{
 	case MK_LBUTTON:
 		isMsRotate = true;
+		_KbMs::needsReset = TRUE;
 		break;
 
 	case MK_RBUTTON:
@@ -352,11 +353,14 @@ void _KbMs::mouseEventDown(_Camera* cm, double x, double y)
 		
 		GetClientRect(Window, &windowCoords);
 
-		POINT winodwCenter = { windowCoords.right / 2, windowCoords.bottom / 2 };
+		POINT windowCenter = { windowCoords.right / 2, windowCoords.bottom / 2 };
 		
-		ClientToScreen(Window, &winodwCenter);
+		ClientToScreen(Window, &windowCenter);
 		
-		SetCursorPos(winodwCenter.x, winodwCenter.y);
+		SetCursorPos(windowCenter.x, windowCenter.y);
+
+		lastCentX = windowCenter.x;
+		lastCentY = windowCenter.y;
 	}
 }
 
@@ -412,10 +416,10 @@ void _KbMs::mouseMove(_Camera* cm, double x, double y)   // The new version of m
 {
 	if (isMsRotate)
 	{
-		if (_KbMs::needsReset == TRUE)
+		if (needsReset == TRUE)
 		{
 			SetCursorPos(lastCentX, lastCentY);
-			_KbMs::needsReset = FALSE;
+			needsReset = FALSE;
 		}
 		else {
 			HWND Window = GetActiveWindow();   // To interact with the window - Jacob
@@ -423,11 +427,11 @@ void _KbMs::mouseMove(_Camera* cm, double x, double y)   // The new version of m
 
 			GetClientRect(Window, &WindowCoords);
 
-			int prevMx = WindowCoords.right / 2;
-			int prevMy = WindowCoords.bottom / 2;
+			int lastMx = WindowCoords.right / 2;
+			int lastMy = WindowCoords.bottom / 2;
 
-			cm->rot.x += (x - prevMx) / 10;
-			cm->rot.y += (y - prevMy) / 10;
+			cm->rot.x += (x - lastMx) / 10;
+			cm->rot.y += (y - lastMy) / 10;
 
 			if (cm->rot.y < 0)
 			{
@@ -441,7 +445,7 @@ void _KbMs::mouseMove(_Camera* cm, double x, double y)   // The new version of m
 
 			cm->rotateXY();
 
-			POINT windowCenter = { prevMx, prevMy };
+			POINT windowCenter = { lastMx, lastMy };
 
 			ClientToScreen(Window, &windowCenter);
 
