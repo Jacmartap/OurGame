@@ -311,9 +311,9 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
 
     if (levelID == 1)
     {
-        myEnms[0].pos = { 1.0, 0.0, -7.5 };
-        myEnms[1].pos = { 1.5, 0.0, -7.5 };
-        myEnms[2].pos = { 1.0, 0.0, -12.0 };
+        myEnms[0].pos = { -3.0, 0.0, -7.5 };
+        myEnms[1].pos = { 3.0, 0.0, -7.5 };
+        myEnms[2].pos = { 0.0, 0.0, -12.0 };
 
         for (int i = 0; i < 3; i++)
         {
