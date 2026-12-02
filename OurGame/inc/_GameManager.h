@@ -47,6 +47,7 @@ class _GameManager
 
         bool checkEnemyCollision(_Enemy* current, float x, float z, float minDistance);
 
+        void playerPunch(_Player* player);  // Player's attack detection - Kyle
 
         bool gameActive = true;
 

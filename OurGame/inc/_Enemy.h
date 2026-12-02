@@ -36,7 +36,15 @@ public:
 	float attackTimer = 0.0f;
 	float attackDuration = 4.0f;
 	bool isAttacking = false;
+	float attackHitTime = 1.7f;  // When the attack can damage the player
+	bool hasDealtDamage = false; // damage dealt check
 
 	float aggroDistance = 8.0f; // Distance that enemies will start chasing player
+
+	// Enemy death
+	void beginDeath();
+	bool isDead = false;
+	float deathTimer = 0.0f;
+	float deathDuration = 2.0f;
 };
 

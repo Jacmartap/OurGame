@@ -287,6 +287,10 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
     {
         myEnms[i].active = false;
         myEnms[i].actionTrigger = myEnms[i].IDLE;
+        myEnms[i].isDead = false;
+        myEnms[i].deathTimer = 0.0f;
+        myEnms[i].isAttacking = false;
+        myEnms[i].attackTimer = 0.0f;
     }
 
     if (levelID == 1)
@@ -347,6 +351,11 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         if (enemyLevelID != levelID)
         {
             resetEnemyPositions();
+        }
+
+        if (exoMan->updatePunch(deltaT))
+        {
+            playerPunch(exoMan);
         }
 
         glPushMatrix();                         // Start grouping matrix
@@ -479,7 +488,7 @@ bool _GameManager::checkEnemyCollision(_Enemy* current, float x, float z, float 
 {
     for (int i = 0; i < numEnms; i++)
     {
-        if (&myEnms[i] != current && myEnms[i].active)
+        if (&myEnms[i] != current &&myEnms[i].active && !myEnms[i].isDead)
         {
             float dx = x - myEnms[i].pos.x;
             float dz = z - myEnms[i].pos.z;
@@ -494,5 +503,40 @@ bool _GameManager::checkEnemyCollision(_Enemy* current, float x, float z, float 
     }
 
     return false;
+}
+
+void _GameManager::playerPunch(_Player* player) // Player attack collision detection - Kyle
+{
+    if (!player->isLive)
+        return;
+
+    // Direction the player is facing.
+    float angle = player->rot.y * PI / 180.0f;
+    float forwardX = sinf(angle);
+    float forwardZ = cosf(angle);
+
+    float punchRange = 2.0f;
+    float minimumDot = 0.5f; // Limits hits to the area in front of player
+
+    for (int i = 0; i < numEnms; i++)
+    {
+        _Enemy* enemy = &myEnms[i];
+
+        if (!enemy->active || enemy->isDead)
+            continue;
+
+        float dx = enemy->pos.x - player->pos.x;
+        float dz = enemy->pos.z - player->pos.z;
+
+        float distance = sqrtf(dx * dx + dz * dz);
+
+        if (distance <= punchRange && distance > 0.001f)
+        {
+            float dot = (dx * forwardX + dz * forwardZ) / distance;
+
+            if (dot >= minimumDot)
+                enemy->beginDeath();
+        }
+    }
 }
 //////////////////////////////////////////////////////////////////////////////////////////////

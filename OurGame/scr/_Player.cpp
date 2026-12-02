@@ -47,19 +47,24 @@ void _Player::drawPlayer(float deltaT)
 void _Player::triggerAction(int action, float duration)
 {
     ActionTrigger = action;
-
-    // Restart the selected animation
     myPlayer[action].resetAnimation();
 
     ActionDuration = duration;
     ActionTimer = duration;
-
     isActionActive = true;
+
+    if (action == PUNCH)
+    {
+        punchElapsed = 0.0f;
+        punchHitChecked = false;
+    }
 }
 
 
 void _Player::updateAction(float deltaT)
 {
+    if (!isLive)
+        return;
     if (isActionActive && ActionDuration > 0.0f)
     {
         ActionTimer -= deltaT;
@@ -81,4 +86,35 @@ void _Player::setMovementAction(int action)
     {
         ActionTrigger = action;
     }
+}
+
+void _Player::die()
+{
+    if (!isLive)
+        return;
+
+    isLive = false;
+
+    ActionTrigger = DEFEAT;
+    ActionTimer = 0.0f;
+    ActionDuration = 0.0f;
+    isActionActive = true;
+
+    myPlayer[DEFEAT].resetAnimation();
+}
+
+bool _Player::updatePunch(float deltaT)
+{
+    if (ActionTrigger != PUNCH || !isActionActive)
+        return false;
+
+    punchElapsed += deltaT;
+
+    if (!punchHitChecked && punchElapsed >= punchHitTime)
+    {
+        punchHitChecked = true;
+        return true;
+    }
+
+    return false;
 }

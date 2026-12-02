@@ -272,7 +272,7 @@
             if (GM->currentState == GM->IN_GAME)
             {
                 myKbMs->mouseEventDown(myCam, LOWORD(lParam), HIWORD(lParam));
-                myKbMs->mouseEventDown(GM->exoMan, LOWORD(lParam), HIWORD(lParam));
+                myKbMs->mouseEventDown(GM->exoMan, GM, LOWORD(lParam), HIWORD(lParam));
             }
             else
             {
@@ -292,7 +292,7 @@
             if (GM->currentState == GM->IN_GAME)
             {
                 myKbMs->mouseEventDown(myCam, LOWORD(lParam), HIWORD(lParam));
-                myKbMs->mouseEventDown(GM->exoMan, LOWORD(lParam), HIWORD(lParam));
+                myKbMs->mouseEventDown(GM->exoMan, GM, LOWORD(lParam), HIWORD(lParam));
             }
 
             break;

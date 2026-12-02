@@ -41,5 +41,13 @@ public:
 	vec3 rot;   // Tracks rotation - Jacob
 	vec3 scale;
 	bool isLive = true;
+
+	void die();	// Player can now die - Kyle
+
+	// Makes player punch hit at certain time - Kyle
+	bool updatePunch(float deltaT);
+	float punchHitTime = 0.5f;
+	bool punchHitChecked = false;
+	float punchElapsed = 0.0f;
 };
 

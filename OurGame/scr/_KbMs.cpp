@@ -149,6 +149,10 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT
 	float xPos = 0;
 	float zPos = 0;
 
+	// Prevent movement during punch or death animations - Kyle
+	if (mdl->isActionActive)
+		return;
+
 	if (forward)
 	{
 		xPos += forwardX;
@@ -266,7 +270,7 @@ void _KbMs::keyUp(){
 }
 
 
-void _KbMs::mouseEventDown(_Player* mdl, double x, double y)		// Player mouse controls - Kyle
+void _KbMs::mouseEventDown(_Player* mdl, _GameManager* gm, double x, double y)		// Player mouse controls - Kyle
 {
 	prevMx = x;
 	prevMy = y;
@@ -274,18 +278,17 @@ void _KbMs::mouseEventDown(_Player* mdl, double x, double y)		// Player mouse co
 	switch (wparam)
 	{
 	case MK_LBUTTON:
-		if (!mdl->isActionActive)					// If no active animation, then player punch animation
-		{
-			mdl->playerSounds->playSnd("sounds/Meat Punch.mp3");
-			mdl->triggerAction(mdl->PUNCH, 0.75f);	// Takes time input, currently 0.8f
-		}
 		break;
 
-	case MK_RBUTTON:
-		if (!mdl->isActionActive)
+	case MK_RBUTTON:								// Note: moved punch to right click - Kyle
+		if (mdl->isLive && !mdl->isActionActive)					// If no active animation and player alive, then player punch animation
 		{
-			mdl->playerSounds->playSnd("sounds/Wood Hit Metal Crash.mp3");
-			mdl->triggerAction(mdl->DEFEAT, 1.85f);
+			//mdl->playerSounds->playSnd("sounds/Wood Hit Metal Crash.mp3");
+			//mdl->triggerAction(mdl->DEFEAT, 1.85f);
+
+			mdl->playerSounds->playSnd("sounds/Meat Punch.mp3");
+			mdl->triggerAction(mdl->PUNCH, 0.75f);	// Takes time input, currently 0.8f
+
 		}
 		break;
 

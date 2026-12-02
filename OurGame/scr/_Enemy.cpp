@@ -29,32 +29,97 @@ void _Enemy::initEnms(const char* filename, const char* skin, int trigger)
 	Enms[trigger].modelInit(filename, myTex[trigger].tex);
 }
 
+void _Enemy::beginDeath()
+{
+    if (isDead)
+        return;
+
+    isDead = true;
+    isAttacking = false;
+    hasDealtDamage = false;
+    attackTimer = 0.0f;
+
+    deathTimer = 0.0f;
+    actionTrigger = DIE;
+
+    Enms[DIE].resetAnimation();
+}
+
 void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled in enemy update code - kyle
 {
     if (!active)
         return;
 
-    float dx = playerPos.x - pos.x;
-    float dz = playerPos.z - pos.z;
-    float distance = sqrtf(dx * dx + dz * dz);
+    // Keep the zombie visible while its death animation plays.
+    if (isDead)
+    {
+        deathTimer += deltaT;
+
+        if (deathTimer >= deathDuration)
+            active = false;
+
+        return;
+    }
+
+    // Stop pursuing or attacking after player dies.
+    if (!gm->exoMan->isLive)
+    {
+        isAttacking = false;
+
+        if (actionTrigger != IDLE)
+        {
+            actionTrigger = IDLE;
+            Enms[IDLE].resetAnimation();
+        }
+
+        return;
+    }
 
     float attackDistance = 1.5f;
     float moveSpeed = 2.0f;
 
-    // Finish an attack before changing behavior
+    // ---------------------------------
+    // CURRENT ATTACK
+    // ---------------------------------
+
     if (isAttacking)
     {
         attackTimer += deltaT;
 
-        if (attackTimer >= attackDuration)
+        // Check for the attack's damage moment.
+        if (!hasDealtDamage && attackTimer >= attackHitTime)
         {
-            isAttacking = false;
+            hasDealtDamage = true;
+
+            // Recalculate distance at the exact damage moment.
+            float hitDX = playerPos.x - pos.x;
+            float hitDZ = playerPos.z - pos.z;
+
+            float hitDistance =
+                sqrtf(hitDX * hitDX + hitDZ * hitDZ);
+
+            // Only damage if zombie is alive and player is still in range.
+            if (active && !isDead &&
+                gm->exoMan->isLive &&
+                hitDistance <= attackDistance)
+            {
+                gm->exoMan->die();
+            }
         }
-        else
-        {
+
+        // Finish the attack animation before starting another action.
+        if (attackTimer < attackDuration)
             return;
-        }
+
+        isAttacking = false;
+        attackTimer = 0.0f;
+        hasDealtDamage = false;
     }
+
+    // Recalculate distance to player.
+    float dx = playerPos.x - pos.x;
+    float dz = playerPos.z - pos.z;
+    float distance = sqrtf(dx * dx + dz * dz);
 
 
     // ---------------------------------
@@ -74,18 +139,22 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
 
     // ---------------------------------
-    // ATTACK PLAYER
+    // START ATTACK
     // ---------------------------------
     if (distance <= attackDistance) // Start attacking when in attack distance range
     {
         isAttacking = true;
         attackTimer = 0.0f;
+        hasDealtDamage = false;
 
         actionTrigger = ATTACK;
         Enms[ATTACK].resetAnimation();
 
+        //gm->exoMan->die();
+
         return;
     }
+
 
     // ---------------------------------
     // CHASE PLAYER
@@ -117,7 +186,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     {
         _Enemy* other = &gm->myEnms[i];
 
-        if (other != this && other->active)
+        if (other != this && other->active && !other->isDead)   // Ignore dead enemies
         {
             float awayX = pos.x - other->pos.x;
             float awayZ = pos.z - other->pos.z;
