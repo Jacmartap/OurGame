@@ -27,13 +27,29 @@
         GM->initMenu();
 
         GM->mySky->initSkyBox();
+        GM->mySky2->initSkyBox();
+        GM->mySky3->initSkyBox();
 
-        GM->mySky->myTex[0].loadTexture("images/nzQ.png"); // Front
-        GM->mySky->myTex[1].loadTexture("images/pzQ.png"); // Back
-        GM->mySky->myTex[2].loadTexture("images/pyQ.png"); // Top
-        GM->mySky->myTex[3].loadTexture("images/nyQ.png"); // Bottom
-        GM->mySky->myTex[4].loadTexture("images/nxQ.png"); // Left
-        GM->mySky->myTex[5].loadTexture("images/pxQ.png"); // Right
+        GM->mySky->myTex[0].loadTexture("images/nz1.png"); // Front
+        GM->mySky->myTex[1].loadTexture("images/pz1.png"); // Back
+        GM->mySky->myTex[2].loadTexture("images/py1.png"); // Top
+        GM->mySky->myTex[3].loadTexture("images/ny1.png"); // Bottom
+        GM->mySky->myTex[4].loadTexture("images/nx1.png"); // Left
+        GM->mySky->myTex[5].loadTexture("images/px1.png"); // Right
+
+        GM->mySky2->myTex[0].loadTexture("images/nz2.png"); // Front
+        GM->mySky2->myTex[1].loadTexture("images/pz2.png"); // Back
+        GM->mySky2->myTex[2].loadTexture("images/py2.png"); // Top
+        GM->mySky2->myTex[3].loadTexture("images/ny2.png"); // Bottom
+        GM->mySky2->myTex[4].loadTexture("images/nx2.png"); // Left
+        GM->mySky2->myTex[5].loadTexture("images/px2.png"); // Right
+
+        GM->mySky3->myTex[0].loadTexture("images/nz3.png"); // Front
+        GM->mySky3->myTex[1].loadTexture("images/pz3.png"); // Back
+        GM->mySky3->myTex[2].loadTexture("images/py3.png"); // Top
+        GM->mySky3->myTex[3].loadTexture("images/ny3.png"); // Bottom
+        GM->mySky3->myTex[4].loadTexture("images/nx3.png"); // Left
+        GM->mySky3->myTex[5].loadTexture("images/px3.png"); // Right
 
         myCam->camInit();
 
@@ -51,27 +67,27 @@
         GM->lv1InvWall3->initModel("images/blank.png");
         GM->lv1InvWall4->initModel("images/blank.png");
 
-        GM->lv2floor->initModel("images/floorQ.png");
+        GM->lv2floor->initModel("images/floor2.png");
         GM->lv2wall1->initModel("images/wallQ.png");
         GM->lv2wall2->initModel("images/wallQ.png");
         GM->lv2wall3->initModel("images/wallQ.png");
-        GM->lv2crate1->initModel("images/crateQ.png");
-        GM->lv2crate2->initModel("images/crateQ.png");
-        GM->lv2crate3->initModel("images/crateQ.png");
+        GM->lv2crate1->initModel("images/crate2.png");
+        GM->lv2crate2->initModel("images/crate2.png");
+        GM->lv2crate3->initModel("images/crate2.png");
         GM->lv2InvWall1->initModel("images/blank.png");
         GM->lv2InvWall2->initModel("images/blank.png");
         GM->lv2InvWall3->initModel("images/blank.png");
         GM->lv2InvWall4->initModel("images/blank.png");
 
-        GM->lv3floor->initModel("images/floorQ.png");
-        GM->lv3wall1->initModel("images/wallQ.png");
-        GM->lv3wall2->initModel("images/wallQ.png");
-        GM->lv3wall3->initModel("images/wallQ.png");
-        GM->lv3crate1->initModel("images/crateQ.png");
-        GM->lv3crate2->initModel("images/crateQ.png");
-        GM->lv3crate3->initModel("images/crateQ.png");
-        GM->lv3crate4->initModel("images/crateQ.png");
-        GM->lv3crate5->initModel("images/crateQ.png");
+        GM->lv3floor->initModel("images/floor3.png");
+        GM->lv3wall1->initModel("images/wall3.png");
+        GM->lv3wall2->initModel("images/wall3.png");
+        GM->lv3wall3->initModel("images/wall3.png");
+        GM->lv3crate1->initModel("images/crate3.png");
+        GM->lv3crate2->initModel("images/crate3.png");
+        GM->lv3crate3->initModel("images/crate3.png");
+        GM->lv3crate4->initModel("images/crate3.png");
+        GM->lv3crate5->initModel("images/crate3.png");
         GM->lv3InvWall1->initModel("images/blank.png");
         GM->lv3InvWall2->initModel("images/blank.png");
         GM->lv3InvWall3->initModel("images/blank.png");
@@ -91,9 +107,7 @@
     
         myLight->setLight(GL_LIGHT0);
 
-        gameMusic->initSnds();
-
-        gameMusic->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+        GM->audio->initSnds();
 
         return TRUE;
     }

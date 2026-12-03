@@ -473,8 +473,13 @@ void _KbMs::keyPressed(_GameManager* m)
 		}
 		else if (m->currentState == m->PAUSED_GAME)
 		{
+			m->audio->stopMusic(m->lastTrack);
+			
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
+
+			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}
 
 		break;
@@ -487,8 +492,12 @@ void _KbMs::keyPressed(_GameManager* m)
 		}
 		else if (m->currentState == m->MAIN_MENU)
 		{
+			m->audio->stopMusic(m->lastTrack);
+
 			m->currentState = m->LANDING;
 			m->currentScreen = m->titlePage;
+
+			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}
 		else if (m->currentState == m->HOW_TO_PLAY)
 		{

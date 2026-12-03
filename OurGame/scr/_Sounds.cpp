@@ -31,5 +31,7 @@ void _Sounds::pauseSnds(const char* filename)
 	engine->play2D(filename, true, false);
 }
 
-void _Sounds::stopMusic(const char*)
-{}
+void _Sounds::stopMusic(const char* filename)
+{
+	engine->removeSoundSource(filename);
+}

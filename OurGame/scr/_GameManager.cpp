@@ -188,7 +188,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
     for (int i = 0; i < menuButtons.size();i++) {
         if (mouseClicked && buttonColliding(i, menuButtons))
         {
-            menuSounds->playSnd("sounds/Click.mp3");
+            audio->playSnd("sounds/Click.mp3");
         }
     }
 
@@ -207,7 +207,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
     for (int i = 0; i < selectButtons.size();i++) {
         if (mouseClicked && buttonColliding(i, selectButtons))
         {
-            menuSounds->playSnd("sounds/Click.mp3");
+            audio->playSnd("sounds/Click.mp3");
         }
     }
 
@@ -216,8 +216,13 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
         case LANDING:
             if (mouseClicked)
             {
+                audio->stopMusic(lastTrack);
+
                 currentState = MAIN_MENU;
                 currentScreen = mainMenu;
+
+                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
             }
 
             mouseClicked = false;
@@ -247,6 +252,8 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
         case LEVEL_SELECT:                                              // Resets happen here now - Jacob
             if (mouseClicked && buttonColliding(0, selectButtons))
             {
+                audio->stopMusic(lastTrack);
+
                 levelID = 1;
                 currentState = IN_GAME;
                 
@@ -254,9 +261,14 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 resetEnemyPositions();
                 
                 placeCameraBack(c);
+
+                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
+                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
             }
             else if (mouseClicked && buttonColliding(1, selectButtons))
             {
+                audio->stopMusic(lastTrack);
+
                 levelID = 2;
                 currentState = IN_GAME;
                 
@@ -264,9 +276,14 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 resetEnemyPositions();
 
                 placeCameraBack(c);
+                
+                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
+                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
             }
             else if (mouseClicked && buttonColliding(2, selectButtons)) 
             {
+                audio->stopMusic(lastTrack);
+
                 levelID = 3;
                 currentState = IN_GAME;
                 
@@ -274,6 +291,9 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 resetEnemyPositions();
 
                 placeCameraBack(c);
+                
+                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
+                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
             }
 
             mouseClicked = false;
@@ -384,7 +404,19 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 {
     if (gameActive == true)
     {
-        mySky->drawSkyBox();
+        // Put appropiate skybox - Jacob
+        if (levelID == 1)
+        {
+            mySky->drawSkyBox();
+        }
+        else if (levelID == 2)
+        {
+            mySky2->drawSkyBox();
+        }
+        else if (levelID == 3)
+        {
+            mySky3->drawSkyBox();
+        }
 
 
         if (exoMan->updatePunch(deltaT))
@@ -392,9 +424,11 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             playerPunch(exoMan);
         }
 
+
         glPushMatrix();                         // Start grouping matrix
         exoMan->drawPlayer(deltaT);
         glPopMatrix();                          // End grouping matrix
+
 
         // Draw the selected level
         if (levelID == 1)

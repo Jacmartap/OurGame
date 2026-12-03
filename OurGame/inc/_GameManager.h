@@ -31,8 +31,10 @@ class _GameManager
         _Enemy myEnms[numEnms];                    // The Enemies
 
         _SkyBox* mySky = new _SkyBox();
+        _SkyBox* mySky2 = new _SkyBox();
+        _SkyBox* mySky3 = new _SkyBox();
 
-        _Sounds* menuSounds = new _Sounds();    // Plays click sounds on every button - Jacob
+        _Sounds* audio = new _Sounds();    // Plays click sounds on every button - Jacob
 
         void initMenu();
         void activateMenu(float, float, float);
@@ -145,6 +147,8 @@ class _GameManager
         _Model* lv3InvWall3 = new _Model(-13.0, 0.0, -9.0, 13.0, 0.1, 0.0, 0.0, 90.0, 0.0, 1.0, 1.0, 1.0, 1.0);
         _Model* lv3InvWall4 = new _Model(13.0, 0.0, -9.0, 13.0, 0.1, 0.0, 0.0, 90.0, 0.0, 1.0, 1.0, 1.0, 1.0);
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        const char* lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 
     protected:
 
