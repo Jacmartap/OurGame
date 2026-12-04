@@ -75,7 +75,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-    float attackDistance = 1.5f;
+    float attackDistance = 1.0f;
     float moveSpeed = 2.0f;
 
     // ---------------------------------

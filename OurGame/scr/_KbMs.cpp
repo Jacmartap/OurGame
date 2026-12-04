@@ -199,7 +199,7 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT
 		float moveX = xPos * deltaT * speed;
 		float moveZ = zPos * deltaT * speed;
 
-		float playerRadius = 0.45f;
+		float playerRadius = 0.35f;
 
 		// Check X movement independently
 		float newX = mdl->pos.x + moveX;

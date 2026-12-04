@@ -23,7 +23,6 @@ bool _Collision::isRadialCollion(vec3 p1, vec3 p2, float r1, float r2, float thr
 
 bool _Collision::isCubicCollision(_Player* p, _Model* c)
 {
-    
     float minX1 = p->pos.x - 0.17;
     float minY1 = p->pos.y;
     float minZ1 = p->pos.z - 0.12;

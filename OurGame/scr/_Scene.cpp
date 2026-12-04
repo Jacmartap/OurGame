@@ -104,6 +104,10 @@
             //GM->myEnms[i].actionTrigger = (2);
             GM->myEnms[i].actionTrigger = GM->myEnms[i].IDLE;
         }
+
+        GM->myDoor->initDoor("models/Door/Door.fbx", "models/Door/Door.png");
+        GM->myDoor2->initDoor("models/Door/Door.fbx", "models/Door/Door2.png");
+        GM->myDoor3->initDoor("models/Door/Door.fbx", "models/Door/Door3.png");
     
         myLight->setLight(GL_LIGHT0);
 
@@ -161,6 +165,7 @@
                 }
             }
 
+
             if ((lastGameState == GM->PAUSED_GAME || lastGameState == GM->LEVEL_SELECT) && GM->currentState == GM->IN_GAME)
             {
                 myKbMs->needsReset = TRUE;
@@ -169,6 +174,7 @@
             {
                 myKbMs->needsReset = FALSE;
             }
+
 
             lastGameState = GM->currentState;
         }

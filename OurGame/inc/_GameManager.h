@@ -9,6 +9,7 @@
 #include <_SkyBox.h>
 #include <_Sounds.h>
 #include <_Camera.h>
+#include <_EndDoor.h>
 #include <vector>
 
 #define numEnms 5
@@ -29,6 +30,10 @@ class _GameManager
 
         _Player* exoMan = new _Player();           // The Player
         _Enemy myEnms[numEnms];                    // The Enemies
+        
+        _EndDoor* myDoor = new _EndDoor();         // The End Door
+        _EndDoor* myDoor2 = new _EndDoor();         // The End Door
+        _EndDoor* myDoor3 = new _EndDoor();         // The End Door
 
         _SkyBox* mySky = new _SkyBox();
         _SkyBox* mySky2 = new _SkyBox();
@@ -50,6 +55,7 @@ class _GameManager
 
         void resetEnemyPositions();
         void resetPlayerPosition();     // Resets player at every level beginning - Jacob
+        void resetDoorPosition();
         
         void placeCameraBack(_Camera*);     // Places camera back at every level beginning - Jacob
 

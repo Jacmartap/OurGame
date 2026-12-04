@@ -259,6 +259,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 
                 resetPlayerPosition();
                 resetEnemyPositions();
+                resetDoorPosition();
                 
                 placeCameraBack(c);
 
@@ -274,6 +275,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 
                 resetPlayerPosition();
                 resetEnemyPositions();
+                resetDoorPosition();
 
                 placeCameraBack(c);
                 
@@ -289,6 +291,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 
                 resetPlayerPosition();
                 resetEnemyPositions();
+                resetDoorPosition();
 
                 placeCameraBack(c);
                 
@@ -390,6 +393,22 @@ void _GameManager::resetPlayerPosition()    // Also should be above doGameplay()
     exoMan->isActionActive = false;
 }
 
+void _GameManager::resetDoorPosition()
+{
+    if (levelID == 1)
+    {
+        myDoor->pos = { 0.0, -0.1, -18.5 };
+    }
+    else if (levelID == 2)
+    {
+        myDoor2->pos = { -9.0, 0.0, -20.5 };
+    }
+    else if (levelID == 3)
+    {
+        myDoor3->pos = { 9.5, 0.0, 3.5 };
+    }
+}
+
 
 void _GameManager::placeCameraBack(_Camera* c)    // Also should be above doGameplay() - Jacob
 {
@@ -434,6 +453,10 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         if (levelID == 1)
         {
             glPushMatrix();
+            myDoor->drawDoor(deltaT);
+            glPopMatrix();
+
+            glPushMatrix();
             lv1floor->drawModel();
             lv1crate1->drawModel();
             lv1crate2->drawModel();
@@ -442,6 +465,10 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         }
         else if (levelID == 2)
         {
+            glPushMatrix();
+            myDoor2->drawDoor(deltaT);
+            glPopMatrix();
+
             glPushMatrix();
             lv2floor->drawModel();
             lv2wall1->drawModel();
@@ -454,6 +481,10 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         }
         else if (levelID == 3)
         {
+            glPushMatrix();
+            myDoor3->drawDoor(deltaT);
+            glPopMatrix();
+
             glPushMatrix();
             lv3floor->drawModel();
             lv3wall1->drawModel();
