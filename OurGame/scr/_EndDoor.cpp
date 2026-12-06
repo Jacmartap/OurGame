@@ -25,6 +25,14 @@ void _EndDoor::initDoor(const char* filename, const char* tex)
 	doorTex.loadTexture(tex);
 
 	myDoor.modelInit(filename, doorTex.tex);
+
+	doorLeftCollision->initModel("images/crate.png");
+	doorRightCollision->initModel("images/crate.png");
+	doorEnd->initModel("images/crate.png");
+
+	doorLeftCollision->pos = { pos.x - 0.8, pos.y, pos.z };
+	doorRightCollision->pos = { pos.x + 0.8, pos.y, pos.z };
+	doorEnd->pos = { pos.x, pos.y, pos.z - 0.2 };
 }
 
 void _EndDoor::drawDoor(float deltaT)

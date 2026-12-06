@@ -398,14 +398,23 @@ void _GameManager::resetDoorPosition()
     if (levelID == 1)
     {
         myDoor->pos = { 0.0, -0.1, -18.5 };
+        myDoor->doorLeftCollision->pos = { -0.8, -0.1, -18.5 };
+        myDoor->doorRightCollision->pos = { 0.8, -0.1, -18.5 };
+        myDoor->doorEnd->pos = { 0.0, -0.1, -18.7 };
     }
     else if (levelID == 2)
     {
         myDoor2->pos = { -9.0, 0.0, -20.5 };
+        myDoor2->doorLeftCollision->pos = { -9.8, 0.0, -20.5 };
+        myDoor2->doorRightCollision->pos = { -8.2, 0.0, -20.5 };
+        myDoor2->doorEnd->pos = { -9.0, 0.0, -20.7 };
     }
     else if (levelID == 3)
     {
         myDoor3->pos = { 9.5, 0.0, 3.5 };
+        myDoor3->doorLeftCollision->pos = { 8.7, 0.0, 3.5 };
+        myDoor3->doorRightCollision->pos = { 10.3, 0.0, 3.5 };
+        myDoor3->doorEnd->pos = { 9.5, 0.0, 3.1 };
     }
 }
 
@@ -443,11 +452,9 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
             playerPunch(exoMan);
         }
 
-
         glPushMatrix();                         // Start grouping matrix
         exoMan->drawPlayer(deltaT);
         glPopMatrix();                          // End grouping matrix
-
 
         // Draw the selected level
         if (levelID == 1)
@@ -561,6 +568,10 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv1InvWall2, x, z, radius)) return true;
         if (checkObstacleCollision(lv1InvWall3, x, z, radius)) return true;
         if (checkObstacleCollision(lv1InvWall4, x, z, radius)) return true;
+
+        if (checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor->doorRightCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor->doorEnd, x, z, radius)) return true;
     }
     else if (levelID == 2)
     {
@@ -576,6 +587,10 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv2InvWall2, x, z, radius)) return true;
         if (checkObstacleCollision(lv2InvWall3, x, z, radius)) return true;
         if (checkObstacleCollision(lv2InvWall4, x, z, radius)) return true;
+
+        if (checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor2->doorEnd, x, z, radius)) return true;
     }
     else if (levelID == 3)
     {
@@ -593,6 +608,10 @@ bool _GameManager::checkCollision(float x, float z, float radius)
         if (checkObstacleCollision(lv3InvWall2, x, z, radius)) return true;
         if (checkObstacleCollision(lv3InvWall3, x, z, radius)) return true;
         if (checkObstacleCollision(lv3InvWall4, x, z, radius)) return true;
+
+        if (checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor3->doorEnd, x, z, radius)) return true;
     }
 
     return false;

@@ -78,5 +78,4 @@ void _Camera::MvLtRt(int dir, float deltaT)
 void _Camera::SetupCam()
 {
 	gluLookAt(eye.x, eye.y, eye.z, des.x, des.y, des.z, up.x, up.y, up.z);
-
 }

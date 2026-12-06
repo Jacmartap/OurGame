@@ -3,6 +3,7 @@
 #include <_TxtLoader.h>
 #include <_Anim3D.h>
 #include <_Sounds.h>
+#include <_Model.h>
 
 class _EndDoor
 {
@@ -19,6 +20,10 @@ public:
 	vec3 pos;
 	vec3 rot;
 	vec3 scale;
+
+	_Model* doorLeftCollision = new _Model(0.0, 0.0, 0.0, 0.23, 1.0, 0.2, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);   // The Door's Collision
+	_Model* doorRightCollision = new _Model(0.0, 0.0, 0.0, 0.23, 1.0, 0.2, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);
+	_Model* doorEnd = new _Model(0.0, 0.0, 0.0, 0.4, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);
 	
 	bool isLive = true;
 };
