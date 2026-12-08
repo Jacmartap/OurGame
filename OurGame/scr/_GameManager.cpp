@@ -68,6 +68,8 @@ void _GameManager::initMenu()
     menuScreen->initPRLX("images/MenuScreen.png");
     levelSelectScreen->initPRLX("images/levelSelectScreen.png");
     howToPlayScreen->initPRLX("images/HowToPlayScreen.png");
+    winScreen->initPRLX("images/winScreen.png");
+    loseScreen->initPRLX("images/loseScreen.png");
     
     pausePopup->initQuad("images/PausePop_Up.png");
 
@@ -164,6 +166,16 @@ void _GameManager::activateMenu(float x, float y, float deltaT)     // Altered t
             gameActive = true;
             doGameplay(deltaT);
         break;
+
+        case BEAT_LEVEL:
+            gameActive = false;
+            winScreen->drawBkGrnd(x, y);
+            break;
+
+        case LOST_LEVEL:
+            gameActive = false;
+            loseScreen->drawBkGrnd(x, y);
+            break;
     }
 
     glDisable(GL_TEXTURE_2D);
@@ -303,7 +315,37 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
             break;
 
-        break;
+        case BEAT_LEVEL:
+            audio->stopMusic(lastTrack);
+
+            if (mouseClicked)
+            {
+                currentState = MAIN_MENU;
+                currentScreen = mainMenu;
+
+                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+            }
+            
+            mouseClicked = false;
+            
+            break;
+
+        case LOST_LEVEL:
+            audio->stopMusic(lastTrack);
+
+            if (mouseClicked)
+            {
+                currentState = MAIN_MENU;
+                currentScreen = mainMenu;
+
+                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+            }
+
+            mouseClicked = false;
+        
+            break;
 
         default:
             
@@ -395,6 +437,8 @@ void _GameManager::resetPlayerPosition()    // Also should be above doGameplay()
 
 void _GameManager::resetDoorPosition()
 {
+    doorEntered = false;
+
     if (levelID == 1)
     {
         myDoor->pos = { 0.0, -0.1, -18.5 };
@@ -517,6 +561,11 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
                 glPopMatrix();
             }
         }
+
+        if (doorEntered)
+        {
+            currentState = BEAT_LEVEL;
+        }
     }
 }
 //////////////////////////////////////////////////////////////////////////////////////////////
@@ -529,7 +578,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
 
 ////////////////////////////////// COLLISION RELATED LOGIC ////////////////////////////////////
-bool _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, float radius)
+vec3 _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, float radius)     // Returns the boolean AND movement vectors for later usage - Jacob
 {
     float angle = obstacle->rotate.y * PI / 180.0f;
 
@@ -551,70 +600,136 @@ bool _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, fl
     float diffX = localX - closestX;
     float diffZ = localZ - closestZ;
 
+
+    float diffLength = sqrt( pow(diffX, 2) + pow(diffZ, 2) );
+
+    float normalX;
+    float normalZ;
+
+    if (diffLength != 0.0)
+    {
+        normalX = diffX / diffLength;
+        normalZ = diffZ / diffLength;
+    }
+    else
+    {
+        float leftDist = localX + obstacle->scale.x;
+        float rightDist = obstacle->scale.x - localX;
+        float frontDist = localZ + obstacle->scale.z;
+        float backDist = obstacle->scale.z - localZ;
+
+        float lowest = min( min(leftDist, rightDist), min(frontDist, backDist) );
+
+        if (lowest == leftDist)
+        {
+            normalX = -1.0;
+            normalZ = 0.0;
+        }
+        else if (lowest == rightDist)
+        {
+            normalX = 1.0;
+            normalZ = 0.0;
+        }
+        else if (lowest == frontDist)
+        {
+            normalX = 0.0;
+            normalZ = -1.0;
+        }
+        else if (lowest == backDist)
+        {
+            normalX = 0.0;
+            normalZ = 1.0;
+        }
+    }
+
+    float worldNormalX = normalX * cosA + normalZ * sinA;
+    float worldNormalZ = normalZ * cosA - normalX * sinA;
+
+    bool collided = (diffX * diffX + diffZ * diffZ) < (radius * radius);
+
+    vec3 finalValue = { worldNormalX, collided, worldNormalZ };
+
     // Circle versus rotated box collision
-    return (diffX * diffX + diffZ * diffZ) < (radius * radius);
+    return finalValue;
 }
 
 
-bool _GameManager::checkCollision(float x, float z, float radius)
+vec3 _GameManager::checkCollision(float x, float z, float radius)      // Altered to work with changed checkObstacleCollision() - Jacob
 {
     if (levelID == 1)
     {
-        if (checkObstacleCollision(lv1crate1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv1crate2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv1crate3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv1crate1, x, z, radius).y == 1.0) return checkObstacleCollision(lv1crate1, x, z, radius);
+        if (checkObstacleCollision(lv1crate2, x, z, radius).y == 1.0) return checkObstacleCollision(lv1crate2, x, z, radius);
+        if (checkObstacleCollision(lv1crate3, x, z, radius).y == 1.0) return  checkObstacleCollision(lv1crate3, x, z, radius);
 
-        if (checkObstacleCollision(lv1InvWall1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv1InvWall2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv1InvWall3, x, z, radius)) return true;
-        if (checkObstacleCollision(lv1InvWall4, x, z, radius)) return true;
+        if (checkObstacleCollision(lv1InvWall1, x, z, radius).y == 1.0) return checkObstacleCollision(lv1InvWall1, x, z, radius);
+        if (checkObstacleCollision(lv1InvWall2, x, z, radius).y == 1.0) return checkObstacleCollision(lv1InvWall2, x, z, radius);
+        if (checkObstacleCollision(lv1InvWall3, x, z, radius).y == 1.0) return checkObstacleCollision(lv1InvWall3, x, z, radius);
+        if (checkObstacleCollision(lv1InvWall4, x, z, radius).y == 1.0) return checkObstacleCollision(lv1InvWall4, x, z, radius);
 
-        if (checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor->doorRightCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor->doorEnd, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius);
+        if (checkObstacleCollision(myDoor->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor->doorRightCollision, x, z, radius);
+        
+        if (checkObstacleCollision(myDoor->doorEnd, x, z, radius).y == 1.0)
+        {
+            doorEntered = true;
+            return checkObstacleCollision(myDoor->doorEnd, x, z, radius);
+        }
     }
     else if (levelID == 2)
     {
-        if (checkObstacleCollision(lv2wall1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2wall2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2wall3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2wall1, x, z, radius).y == 1.0) return checkObstacleCollision(lv2wall1, x, z, radius);
+        if (checkObstacleCollision(lv2wall2, x, z, radius).y == 1.0) return checkObstacleCollision(lv2wall2, x, z, radius);
+        if (checkObstacleCollision(lv2wall3, x, z, radius).y == 1.0) return checkObstacleCollision(lv2wall3, x, z, radius);
 
-        if (checkObstacleCollision(lv2crate1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2crate2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2crate3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2crate1, x, z, radius).y == 1.0) return checkObstacleCollision(lv2crate1, x, z, radius);
+        if (checkObstacleCollision(lv2crate2, x, z, radius).y == 1.0) return checkObstacleCollision(lv2crate2, x, z, radius);
+        if (checkObstacleCollision(lv2crate3, x, z, radius).y == 1.0) return checkObstacleCollision(lv2crate3, x, z, radius);
 
-        if (checkObstacleCollision(lv2InvWall1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2InvWall2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2InvWall3, x, z, radius)) return true;
-        if (checkObstacleCollision(lv2InvWall4, x, z, radius)) return true;
+        if (checkObstacleCollision(lv2InvWall1, x, z, radius).y == 1.0) return checkObstacleCollision(lv2InvWall1, x, z, radius);
+        if (checkObstacleCollision(lv2InvWall2, x, z, radius).y == 1.0) return checkObstacleCollision(lv2InvWall2, x, z, radius);
+        if (checkObstacleCollision(lv2InvWall3, x, z, radius).y == 1.0) return checkObstacleCollision(lv2InvWall3, x, z, radius);
+        if (checkObstacleCollision(lv2InvWall4, x, z, radius).y == 1.0) return checkObstacleCollision(lv2InvWall4, x, z, radius);
 
-        if (checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor2->doorEnd, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius);
+        if (checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius);
+        
+        if (checkObstacleCollision(myDoor2->doorEnd, x, z, radius).y == 1.0)
+        {
+            doorEntered = true;
+            return checkObstacleCollision(myDoor2->doorEnd, x, z, radius);
+        }
     }
     else if (levelID == 3)
     {
-        if (checkObstacleCollision(lv3wall1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3wall2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3wall3, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3wall1, x, z, radius).y == 1.0) return checkObstacleCollision(lv3wall1, x, z, radius);
+        if (checkObstacleCollision(lv3wall2, x, z, radius).y == 1.0) return checkObstacleCollision(lv3wall2, x, z, radius);
+        if (checkObstacleCollision(lv3wall3, x, z, radius).y == 1.0) return checkObstacleCollision(lv3wall3, x, z, radius);
 
-        if (checkObstacleCollision(lv3crate1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3crate2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3crate3, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3crate4, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3crate5, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3crate1, x, z, radius).y == 1.0) return checkObstacleCollision(lv3crate1, x, z, radius);
+        if (checkObstacleCollision(lv3crate2, x, z, radius).y == 1.0) return checkObstacleCollision(lv3crate2, x, z, radius);
+        if (checkObstacleCollision(lv3crate3, x, z, radius).y == 1.0) return checkObstacleCollision(lv3crate3, x, z, radius);
+        if (checkObstacleCollision(lv3crate4, x, z, radius).y == 1.0) return checkObstacleCollision(lv3crate4, x, z, radius);
+        if (checkObstacleCollision(lv3crate5, x, z, radius).y == 1.0) return checkObstacleCollision(lv3crate5, x, z, radius);
 
-        if (checkObstacleCollision(lv3InvWall1, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3InvWall2, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3InvWall3, x, z, radius)) return true;
-        if (checkObstacleCollision(lv3InvWall4, x, z, radius)) return true;
+        if (checkObstacleCollision(lv3InvWall1, x, z, radius).y == 1.0) return checkObstacleCollision(lv3InvWall1, x, z, radius);
+        if (checkObstacleCollision(lv3InvWall2, x, z, radius).y == 1.0) return checkObstacleCollision(lv3InvWall2, x, z, radius);
+        if (checkObstacleCollision(lv3InvWall3, x, z, radius).y == 1.0) return checkObstacleCollision(lv3InvWall3, x, z, radius);
+        if (checkObstacleCollision(lv3InvWall4, x, z, radius).y == 1.0) return checkObstacleCollision(lv3InvWall4, x, z, radius);
 
-        if (checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius)) return true;
-        if (checkObstacleCollision(myDoor3->doorEnd, x, z, radius)) return true;
+        if (checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius);
+        if (checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius);
+        
+        if (checkObstacleCollision(myDoor3->doorEnd, x, z, radius).y == 1.0)
+        {
+            doorEntered = true;
+            return checkObstacleCollision(myDoor3->doorEnd, x, z, radius);
+        }
     }
 
-    return false;
+    vec3 blank = { 0.0, 0.0, 0.0 };
+
+    return blank;
 }
 
 bool _GameManager::checkEnemyCollision(_Enemy* current, float x, float z, float minDistance)

@@ -25,6 +25,8 @@ class _GameManager
         _PRLX* levelSelectScreen = new _PRLX();
         _PRLX* howToPlayScreen = new _PRLX();
         _PRLX* gameBgScreen = new _PRLX();
+        _PRLX* winScreen = new _PRLX();
+        _PRLX* loseScreen = new _PRLX();
         
         _Quad* pausePopup = new _Quad(0, 0, 7.58001, 0, 0, 0, 0.45, 0.25, 0.0, 1.0);
 
@@ -34,6 +36,7 @@ class _GameManager
         _EndDoor* myDoor = new _EndDoor();         // The End Door
         _EndDoor* myDoor2 = new _EndDoor();         // The End Door
         _EndDoor* myDoor3 = new _EndDoor();         // The End Door
+        bool doorEntered = false;
 
         _SkyBox* mySky = new _SkyBox();
         _SkyBox* mySky2 = new _SkyBox();
@@ -48,8 +51,8 @@ class _GameManager
         void update(_Camera*);
 
         // Two collision functions - Kyle
-        bool checkCollision(float x, float z, float radius);        // Checks all obstacles in a level
-        bool checkObstacleCollision(_Model* obstacle, float x, float z, float radius);  // Checks individual obstacles
+        vec3 checkCollision(float x, float z, float radius);        // Checks all obstacles in a level, altered to handle angled stuff - Jacob
+        vec3 checkObstacleCollision(_Model* obstacle, float x, float z, float radius);  // Checks individual obstacles, altered to handle angled stuff - Jacob
         
         void playerPunch(_Player* player);
 
@@ -62,8 +65,8 @@ class _GameManager
         bool checkEnemyCollision(_Enemy* current, float x, float z, float minDistance);
         bool gameActive = true;
 
-        enum {titlePage, mainMenu, levelSelect, howToPlay, paused, gameBG};
-        enum {LANDING, MAIN_MENU, LEVEL_SELECT, HOW_TO_PLAY, PAUSED_GAME, IN_GAME};
+        enum {titlePage, mainMenu, levelSelect, howToPlay, paused, gameBG, beatLevel, lostLevel};
+        enum {LANDING, MAIN_MENU, LEVEL_SELECT, HOW_TO_PLAY, PAUSED_GAME, IN_GAME, BEAT_LEVEL, LOST_LEVEL};
 
         int currentScreen;
         int currentState;

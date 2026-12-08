@@ -52,4 +52,3 @@ public:
 
 	void resetPlayer();	// so player doesn't stay dead after reloading level - Kyle
 };
-

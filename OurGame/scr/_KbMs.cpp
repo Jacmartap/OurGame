@@ -136,7 +136,7 @@ void _KbMs::keyPressed(_PRLX* prlx)
 
 }
 
-void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT)   // Ok, for real, this is the absolute final version - Jacob
+void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT)   // Now calculates dot product for diagional collision - Jacob
 {
 	float yawRotation = cm->rot.x * PI / 180.0;
 
@@ -181,17 +181,10 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT
 
 	if (length > 0)
 	{
-		//mdl->ActionTrigger = mdl->RUN;
 		mdl->setMovementAction(mdl->RUN);	// Animation Control - Kyle
-
 		
 		xPos /= length;
 		zPos /= length;
-
-		/*
-		mdl->pos.x += xPos * deltaT * 4.0;
-		mdl->pos.z += zPos * deltaT * 4.0;
-		*/
 
 		// Changed movement to account for obstacle collisions - Kyle
 		float speed = 4.0f;
@@ -201,20 +194,59 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT
 
 		float playerRadius = 0.35f;
 
-		// Check X movement independently
+		// Check X and Z movement independently
 		float newX = mdl->pos.x + moveX;
-
-		if (!gm->checkCollision(newX, mdl->pos.z, playerRadius))
-		{
-			mdl->pos.x = newX;
-		}
-
-		// Check Z movement independently
 		float newZ = mdl->pos.z + moveZ;
 
-		if (!gm->checkCollision(mdl->pos.x, newZ, playerRadius))
+		// Calculates dot product for angled sufaces - Jacob
+		vec3 resultX = gm->checkCollision(newX, mdl->pos.z, playerRadius);
+		vec3 resultZ = gm->checkCollision(mdl->pos.x, newZ, playerRadius);
+		vec3 result = gm->checkCollision(newX, newZ, playerRadius);
+
+		float dotProduct = (moveX * result.x) + (moveZ * result.z);
+
+		float slideX = moveX;
+		float slideZ = moveZ;
+
+		if (result.y == 0.0)
 		{
-			mdl->pos.z = newZ;
+			mdl->pos.x += moveX;
+			mdl->pos.z += moveZ;
+		}
+		else if (result.y == 1.0 && dotProduct < 0)
+		{
+			slideX = moveX - (dotProduct * result.x);
+			slideZ = moveZ - (dotProduct * result.z);
+
+			float tempX = mdl->pos.x + slideX;
+			float tempZ = mdl->pos.z + slideZ;
+
+			vec3 tempCol = gm->checkCollision(tempX, tempZ, playerRadius);
+			vec3 newResultX = gm->checkCollision(tempX, mdl->pos.z, playerRadius);
+			vec3 newResultZ = gm->checkCollision(mdl->pos.x, tempZ, playerRadius);
+
+			if (tempCol.y == 0.0)
+			{
+				mdl->pos.x += slideX;
+				mdl->pos.z += slideZ;
+			}
+			else
+			{
+				if (newResultX.y == 0.0)
+				{
+					mdl->pos.x += slideX;
+				}
+				
+				if (newResultZ.y == 0.0)
+				{
+					mdl->pos.z += slideZ;
+				}
+			}
+		}
+		else if (result.y == 1.0 && dotProduct >= 0)
+		{
+			mdl->pos.x += 0.0;
+			mdl->pos.z += 0.0;
 		}
 
 		mdl->rot.y = atan2(xPos, zPos) * 180.0 / PI;
@@ -224,15 +256,6 @@ void _KbMs::keyPressed(_Player* mdl, _Camera* cm, _GameManager* gm, float deltaT
 		//mdl->ActionTrigger = mdl->IDLE;
 		mdl->setMovementAction(mdl->IDLE);	// Animation Control
 	}
-
-	if (length > 0)
-	{
-
-
-
-	}
-
-
 }
 
 
@@ -468,13 +491,34 @@ void _KbMs::keyPressed(_GameManager* m)
 	case VK_RETURN:
 		if (m->currentState == m->LANDING)
 		{
+			m->audio->stopMusic(m->lastTrack);
+
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
+
+			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}
 		else if (m->currentState == m->PAUSED_GAME)
 		{
 			m->audio->stopMusic(m->lastTrack);
 			
+			m->currentState = m->MAIN_MENU;
+			m->currentScreen = m->mainMenu;
+
+			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+		}
+		else if (m->currentState == m->BEAT_LEVEL)
+		{
+			m->currentState = m->MAIN_MENU;
+			m->currentScreen = m->mainMenu;
+
+			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+		}
+		else if (m->currentState == m->LOST_LEVEL)
+		{
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
 

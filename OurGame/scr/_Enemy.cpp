@@ -236,7 +236,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     {
         float newX = pos.x + moveX;
 
-        if (!gm->checkCollision(newX, pos.z, 0.5f) &&
+        if (!gm->checkCollision(newX, pos.z, 0.5f).y &&
             !gm->checkEnemyCollision(this, newX, pos.z, 0.9f))
         {
             pos.x = newX;
@@ -244,7 +244,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
         float newZ = pos.z + moveZ;
 
-        if (!gm->checkCollision(pos.x, newZ, 0.5f) &&
+        if (!gm->checkCollision(pos.x, newZ, 0.5f).y &&
             !gm->checkEnemyCollision(this, pos.x, newZ, 0.9f))
         {
             pos.z = newZ;
@@ -254,7 +254,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     {
         float newZ = pos.z + moveZ;
 
-        if (!gm->checkCollision(pos.x, newZ, 0.5f) &&
+        if (!gm->checkCollision(pos.x, newZ, 0.5f).y &&
             !gm->checkEnemyCollision(this, pos.x, newZ, 0.9f))
         {
             pos.z = newZ;
@@ -262,7 +262,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
         float newX = pos.x + moveX;
 
-        if (!gm->checkCollision(newX, pos.z, 0.5f) &&
+        if (!gm->checkCollision(newX, pos.z, 0.5f).y &&
             !gm->checkEnemyCollision(this, newX, pos.z, 0.9f))
         {
             pos.x = newX;
