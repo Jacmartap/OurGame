@@ -150,6 +150,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         actionTrigger = ATTACK;
         Enms[ATTACK].resetAnimation();
 
+        gm->audio->playSnd("sounds/Zombie_Attacking.mp3");
         //gm->exoMan->die();
 
         return;
@@ -164,6 +165,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     if (actionTrigger != RUN)
     {
         actionTrigger = RUN;
+        gm->audio->playSnd("sounds/Zombie_Roar.mp3");
         Enms[RUN].resetAnimation();
     }
 

@@ -309,7 +309,7 @@ void _KbMs::mouseEventDown(_Player* mdl, _GameManager* gm, double x, double y)		
 			//mdl->playerSounds->playSnd("sounds/Wood Hit Metal Crash.mp3");
 			//mdl->triggerAction(mdl->DEFEAT, 1.85f);
 
-			mdl->playerSounds->playSnd("sounds/Meat Punch.mp3");
+			mdl->playerSounds->playSnd("sounds/Punch_Swoosh.mp3");
 			mdl->triggerAction(mdl->PUNCH, 0.75f);	// Takes time input, currently 0.8f
 
 		}

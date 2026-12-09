@@ -275,8 +275,8 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
                 
                 placeCameraBack(c);
 
-                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
-                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
+                audio->playMusic("sounds/Apocalyptic Echoes - Jimena Contreras.mp3");
+                lastTrack = "sounds/Apocalyptic Echoes - Jimena Contreras.mp3";
             }
             else if (mouseClicked && buttonColliding(1, selectButtons))
             {
@@ -291,8 +291,8 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
                 placeCameraBack(c);
                 
-                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
-                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
+                audio->playMusic("sounds/Surface of the Moon - John Patitucci.mp3");
+                lastTrack = "sounds/Surface of the Moon - John Patitucci.mp3";
             }
             else if (mouseClicked && buttonColliding(2, selectButtons)) 
             {
@@ -359,7 +359,6 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
 
 ////////////////////////////////// GAMEPLAY RELATED LOGIC ////////////////////////////////////
-
 void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay(); - Kyle
 {
     // Disable all enemies first
@@ -388,7 +387,7 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
     else if (levelID == 2)
     {
         myEnms[0].pos = { 10.0, 0.0, -1.0 };
-        myEnms[1].pos = { -2.0, 0.0, -8.5 };
+        myEnms[1].pos = { -2.0, 0.0, -9.5 };
         myEnms[2].pos = { 5.0, 0.0, -16.0 };
         myEnms[3].pos = { -7.0, 0.0, -16.0 };
 
@@ -565,6 +564,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         if (doorEntered)
         {
             currentState = BEAT_LEVEL;
+            audio->playSnd("sounds/Win.mp3");
         }
     }
 }
@@ -783,6 +783,8 @@ void _GameManager::playerPunch(_Player* player) // Player punch collision
             if (dot >= minimumDot)
             {
                 enemy->beginDeath();
+                audio->playSnd("sounds/Impact_Punch.mp3");
+                audio->playSnd("sounds/Zombie_Defeat.mp3");
             }
         }
     }

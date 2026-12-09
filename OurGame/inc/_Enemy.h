@@ -39,7 +39,7 @@ public:
 	float attackHitTime = 1.7f;  // When the attack can damage the player
 	bool hasDealtDamage = false; // damage dealt check
 
-	float aggroDistance = 8.0f; // Distance that enemies will start chasing player
+	float aggroDistance = 5.0f; // Distance that enemies will start chasing player
 
 	// Enemy death
 	void beginDeath();
