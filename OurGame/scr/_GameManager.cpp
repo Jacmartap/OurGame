@@ -70,7 +70,7 @@ void _GameManager::initMenu()
     howToPlayScreen->initPRLX("images/HowToPlayScreen.png");
     winScreen->initPRLX("images/winScreen.png");
     loseScreen->initPRLX("images/loseScreen.png");
-    
+
     pausePopup->initQuad("images/PausePop_Up.png");
 
     menuButtons[0].sprite.initQuad("images/ButtonStart.png");
@@ -133,49 +133,49 @@ void _GameManager::activateMenu(float x, float y, float deltaT)     // Altered t
     glDisable(GL_LIGHTING);
     glEnable(GL_TEXTURE_2D);
 
-    switch(currentState)
+    switch (currentState)
     {
-        case LANDING:
-            gameActive = false;
-            titleScreen->drawBkGrnd(x, y);
+    case LANDING:
+        gameActive = false;
+        titleScreen->drawBkGrnd(x, y);
         break;
 
-        case MAIN_MENU:
-            gameActive = false;
-            menuScreen->drawBkGrnd(x, y);
-            drawButtons(menuButtons);
+    case MAIN_MENU:
+        gameActive = false;
+        menuScreen->drawBkGrnd(x, y);
+        drawButtons(menuButtons);
         break;
 
-        case LEVEL_SELECT:
-            gameActive = false;
-            levelSelectScreen->drawBkGrnd(x, y);
-            drawButtons(selectButtons);
-            break;
-
-        case HOW_TO_PLAY:
-            gameActive = false;
-            howToPlayScreen->drawBkGrnd(x, y);
+    case LEVEL_SELECT:
+        gameActive = false;
+        levelSelectScreen->drawBkGrnd(x, y);
+        drawButtons(selectButtons);
         break;
 
-        case PAUSED_GAME:
-            gameActive = false;
-            pausePopup->drawQuad();
+    case HOW_TO_PLAY:
+        gameActive = false;
+        howToPlayScreen->drawBkGrnd(x, y);
         break;
 
-        case IN_GAME:
-            gameActive = true;
-            doGameplay(deltaT);
+    case PAUSED_GAME:
+        gameActive = false;
+        pausePopup->drawQuad();
         break;
 
-        case BEAT_LEVEL:
-            gameActive = false;
-            winScreen->drawBkGrnd(x, y);
-            break;
+    case IN_GAME:
+        gameActive = true;
+        doGameplay(deltaT);
+        break;
 
-        case LOST_LEVEL:
-            gameActive = false;
-            loseScreen->drawBkGrnd(x, y);
-            break;
+    case BEAT_LEVEL:
+        gameActive = false;
+        winScreen->drawBkGrnd(x, y);
+        break;
+
+    case LOST_LEVEL:
+        gameActive = false;
+        loseScreen->drawBkGrnd(x, y);
+        break;
     }
 
     glDisable(GL_TEXTURE_2D);
@@ -224,132 +224,132 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
     }
 
     switch (currentState)
-    {   
-        case LANDING:
-            if (mouseClicked)
-            {
-                audio->stopMusic(lastTrack);
-
-                currentState = MAIN_MENU;
-                currentScreen = mainMenu;
-
-                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
-                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
-            }
-
-            mouseClicked = false;
-            
-            break;
-
-        case MAIN_MENU:
-            if (mouseClicked && buttonColliding(0, menuButtons))
-            {
-                currentState = LEVEL_SELECT;
-                currentScreen = levelSelect;
-            }
-            else if (mouseClicked && buttonColliding(1, menuButtons))
-            {
-                currentState = HOW_TO_PLAY;
-               currentScreen = howToPlay;
-            }
-            else if (mouseClicked && buttonColliding(2, menuButtons))
-            {
-                exit(0);
-            }
-
-            mouseClicked = false;
-
-           break;
-
-        case LEVEL_SELECT:                                              // Resets happen here now - Jacob
-            if (mouseClicked && buttonColliding(0, selectButtons))
-            {
-                audio->stopMusic(lastTrack);
-
-                levelID = 1;
-                currentState = IN_GAME;
-                
-                resetPlayerPosition();
-                resetEnemyPositions();
-                resetDoorPosition();
-                
-                placeCameraBack(c);
-
-                audio->playMusic("sounds/Apocalyptic Echoes - Jimena Contreras.mp3");
-                lastTrack = "sounds/Apocalyptic Echoes - Jimena Contreras.mp3";
-            }
-            else if (mouseClicked && buttonColliding(1, selectButtons))
-            {
-                audio->stopMusic(lastTrack);
-
-                levelID = 2;
-                currentState = IN_GAME;
-                
-                resetPlayerPosition();
-                resetEnemyPositions();
-                resetDoorPosition();
-
-                placeCameraBack(c);
-                
-                audio->playMusic("sounds/Surface of the Moon - John Patitucci.mp3");
-                lastTrack = "sounds/Surface of the Moon - John Patitucci.mp3";
-            }
-            else if (mouseClicked && buttonColliding(2, selectButtons)) 
-            {
-                audio->stopMusic(lastTrack);
-
-                levelID = 3;
-                currentState = IN_GAME;
-                
-                resetPlayerPosition();
-                resetEnemyPositions();
-                resetDoorPosition();
-
-                placeCameraBack(c);
-                
-                audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
-                lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
-            }
-
-            mouseClicked = false;
-
-            break;
-
-        case BEAT_LEVEL:
+    {
+    case LANDING:
+        if (mouseClicked)
+        {
             audio->stopMusic(lastTrack);
 
-            if (mouseClicked)
-            {
-                currentState = MAIN_MENU;
-                currentScreen = mainMenu;
+            currentState = MAIN_MENU;
+            currentScreen = mainMenu;
 
-                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
-                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
-            }
-            
-            mouseClicked = false;
-            
-            break;
+            audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+            lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+        }
 
-        case LOST_LEVEL:
+        mouseClicked = false;
+
+        break;
+
+    case MAIN_MENU:
+        if (mouseClicked && buttonColliding(0, menuButtons))
+        {
+            currentState = LEVEL_SELECT;
+            currentScreen = levelSelect;
+        }
+        else if (mouseClicked && buttonColliding(1, menuButtons))
+        {
+            currentState = HOW_TO_PLAY;
+            currentScreen = howToPlay;
+        }
+        else if (mouseClicked && buttonColliding(2, menuButtons))
+        {
+            exit(0);
+        }
+
+        mouseClicked = false;
+
+        break;
+
+    case LEVEL_SELECT:                                              // Resets happen here now - Jacob
+        if (mouseClicked && buttonColliding(0, selectButtons))
+        {
             audio->stopMusic(lastTrack);
 
-            if (mouseClicked)
-            {
-                currentState = MAIN_MENU;
-                currentScreen = mainMenu;
+            levelID = 1;
+            currentState = IN_GAME;
 
-                audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
-                lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
-            }
+            resetPlayerPosition();
+            resetEnemyPositions();
+            resetDoorPosition();
 
-            mouseClicked = false;
-        
-            break;
+            placeCameraBack(c);
 
-        default:
-            
-            break;
+            audio->playMusic("sounds/Apocalyptic Echoes - Jimena Contreras.mp3");
+            lastTrack = "sounds/Apocalyptic Echoes - Jimena Contreras.mp3";
+        }
+        else if (mouseClicked && buttonColliding(1, selectButtons))
+        {
+            audio->stopMusic(lastTrack);
+
+            levelID = 2;
+            currentState = IN_GAME;
+
+            resetPlayerPosition();
+            resetEnemyPositions();
+            resetDoorPosition();
+
+            placeCameraBack(c);
+
+            audio->playMusic("sounds/Surface of the Moon - John Patitucci.mp3");
+            lastTrack = "sounds/Surface of the Moon - John Patitucci.mp3";
+        }
+        else if (mouseClicked && buttonColliding(2, selectButtons))
+        {
+            audio->stopMusic(lastTrack);
+
+            levelID = 3;
+            currentState = IN_GAME;
+
+            resetPlayerPosition();
+            resetEnemyPositions();
+            resetDoorPosition();
+
+            placeCameraBack(c);
+
+            audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
+            lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
+        }
+
+        mouseClicked = false;
+
+        break;
+
+    case BEAT_LEVEL:
+        audio->stopMusic(lastTrack);
+
+        if (mouseClicked)
+        {
+            currentState = MAIN_MENU;
+            currentScreen = mainMenu;
+
+            audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+            lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+        }
+
+        mouseClicked = false;
+
+        break;
+
+    case LOST_LEVEL:
+        audio->stopMusic(lastTrack);
+
+        if (mouseClicked)
+        {
+            currentState = MAIN_MENU;
+            currentScreen = mainMenu;
+
+            audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
+            lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
+        }
+
+        mouseClicked = false;
+
+        break;
+
+    default:
+
+        break;
     }
 }
 //////////////////////////////////////////////////////////////////////////////////////////////
@@ -422,15 +422,15 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
 void _GameManager::resetPlayerPosition()    // Also should be above doGameplay() - Jacob
 {
     exoMan->ActionTrigger = exoMan->IDLE;
-    
+
     exoMan->pos = { 0.0, 0.0, 0.0 };
     exoMan->rot = { 0.0, 180.0, 0.0 };
 
     exoMan->ActionTrigger = 0;
-    
+
     exoMan->ActionTimer = 0.0f;
     exoMan->ActionDuration = 0.0f;
-    
+
     exoMan->isActionActive = false;
 }
 
@@ -465,7 +465,7 @@ void _GameManager::resetDoorPosition()
 void _GameManager::placeCameraBack(_Camera* c)    // Also should be above doGameplay() - Jacob
 {
     c->camReset();
-    
+
     c->des = exoMan->pos;
     c->des.y += 2.0;
 }
@@ -601,7 +601,7 @@ vec3 _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, fl
     float diffZ = localZ - closestZ;
 
 
-    float diffLength = sqrt( pow(diffX, 2) + pow(diffZ, 2) );
+    float diffLength = sqrt(pow(diffX, 2) + pow(diffZ, 2));
 
     float normalX;
     float normalZ;
@@ -618,7 +618,7 @@ vec3 _GameManager::checkObstacleCollision(_Model* obstacle, float x, float z, fl
         float frontDist = localZ + obstacle->scale.z;
         float backDist = obstacle->scale.z - localZ;
 
-        float lowest = min( min(leftDist, rightDist), min(frontDist, backDist) );
+        float lowest = min(min(leftDist, rightDist), min(frontDist, backDist));
 
         if (lowest == leftDist)
         {
@@ -669,7 +669,7 @@ vec3 _GameManager::checkCollision(float x, float z, float radius)      // Altere
 
         if (checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor->doorLeftCollision, x, z, radius);
         if (checkObstacleCollision(myDoor->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor->doorRightCollision, x, z, radius);
-        
+
         if (checkObstacleCollision(myDoor->doorEnd, x, z, radius).y == 1.0)
         {
             doorEntered = true;
@@ -693,7 +693,7 @@ vec3 _GameManager::checkCollision(float x, float z, float radius)      // Altere
 
         if (checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor2->doorLeftCollision, x, z, radius);
         if (checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor2->doorRightCollision, x, z, radius);
-        
+
         if (checkObstacleCollision(myDoor2->doorEnd, x, z, radius).y == 1.0)
         {
             doorEntered = true;
@@ -719,7 +719,7 @@ vec3 _GameManager::checkCollision(float x, float z, float radius)      // Altere
 
         if (checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor3->doorLeftCollision, x, z, radius);
         if (checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius).y == 1.0) return checkObstacleCollision(myDoor3->doorRightCollision, x, z, radius);
-        
+
         if (checkObstacleCollision(myDoor3->doorEnd, x, z, radius).y == 1.0)
         {
             doorEntered = true;
@@ -736,7 +736,7 @@ bool _GameManager::checkEnemyCollision(_Enemy* current, float x, float z, float 
 {
     for (int i = 0; i < numEnms; i++)
     {
-        if (&myEnms[i] != current &&myEnms[i].active && !myEnms[i].isDead) // Allows enemies to walk through dead enemies
+        if (&myEnms[i] != current && myEnms[i].active && !myEnms[i].isDead) // Allows enemies to walk through dead enemies
         {
             float dx = x - myEnms[i].pos.x;
             float dz = z - myEnms[i].pos.z;
