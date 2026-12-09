@@ -103,6 +103,7 @@ void _Player::die()
     isActionActive = true;
 
     myPlayer[DEFEAT].resetAnimation();
+
 }
 
 bool _Player::updatePunch(float deltaT)

@@ -71,6 +71,10 @@ class _GameManager
         int currentScreen;
         int currentState;
 
+        float deathScreenTimer = 0.0f;
+        float deathScreenDelay = 1.85f; // Must match player's death animation length - Kyle
+        bool deathScreenStarted = false;
+
         struct button
         {
             _Quad sprite;
