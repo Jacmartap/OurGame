@@ -432,6 +432,9 @@ void _GameManager::resetPlayerPosition()    // Also should be above doGameplay()
     exoMan->ActionDuration = 0.0f;
 
     exoMan->isActionActive = false;
+
+    deathScreenStarted = false;         // Needed for death screen delay - Kyle
+    deathScreenTimer = 0.0f;
 }
 
 void _GameManager::resetDoorPosition()
@@ -565,6 +568,26 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
         {
             currentState = BEAT_LEVEL;
             audio->playSnd("sounds/Win.mp3");
+        }
+
+        if (!exoMan->isLive && !deathScreenStarted)     // manually delay death screen so player death animation plays out - Kyle
+        {
+            deathScreenStarted = true;
+            deathScreenTimer = 0.0f;
+        }
+
+        if (deathScreenStarted)
+        {
+            deathScreenTimer += deltaT;                 // lose game after player is dead - Kyle
+
+            if (deathScreenTimer >= deathScreenDelay)
+            {
+                currentState = LOST_LEVEL;
+                currentScreen = lostLevel;
+
+                deathScreenStarted = false;
+                deathScreenTimer = 0.0f;
+            }
         }
     }
 }
