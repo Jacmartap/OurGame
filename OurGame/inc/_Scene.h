@@ -14,6 +14,7 @@
 #include <_GameManager.h>
 #include <_Collision.h>
 #include <chrono>
+#include<_LoadShader.h>
 
 #define numEnms 5
 
@@ -32,6 +33,7 @@ class _Scene
        _ModelLoader* my3DModel = new _ModelLoader();
        _LightSetup* myLight = new _LightSetup();
        _Collision* myCollision = new _Collision();
+       _LoadShader* myShder = new _LoadShader();
 
        float dimX;
        float dimY;

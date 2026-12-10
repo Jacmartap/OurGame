@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include<SOIL.h>
 #include<SNDS/irrKlang.h>
+#include<fstream>
 
 #pragma comment(lib, "irrKlang.lib")
 

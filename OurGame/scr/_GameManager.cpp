@@ -396,6 +396,10 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[1].pos = { 3.0, 0.0, -7.5 };
         myEnms[2].pos = { 0.0, 0.0, -12.0 };
 
+        myEnms[0].setZombieType(myEnms[0].REGULAR);
+        myEnms[1].setZombieType(myEnms[1].FAST);
+        myEnms[2].setZombieType(myEnms[2].REGULAR);
+
         for (int i = 0; i < 3; i++)
         {
             myEnms[i].active = true;
@@ -407,6 +411,11 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[1].pos = { -2.0, 0.0, -9.5 };
         myEnms[2].pos = { 5.0, 0.0, -16.0 };
         myEnms[3].pos = { -7.0, 0.0, -16.0 };
+
+        myEnms[0].setZombieType(myEnms[0].REGULAR);
+        myEnms[1].setZombieType(myEnms[1].FAST);
+        myEnms[2].setZombieType(myEnms[2].QUICK_ATTACK);
+        myEnms[3].setZombieType(myEnms[3].REGULAR);
 
         for (int i = 0; i < 4; i++)
         {
@@ -420,6 +429,12 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[2].pos = { 0.0, 0.0, -14.0 };
         myEnms[3].pos = { -6.0, 0.0, -18.0 };
         myEnms[4].pos = { 9.5, 0.0, 1.0 };
+
+        myEnms[0].setZombieType(myEnms[0].REGULAR);
+        myEnms[1].setZombieType(myEnms[1].FAST);
+        myEnms[2].setZombieType(myEnms[2].QUICK_ATTACK);
+        myEnms[3].setZombieType(myEnms[3].LONG_RANGE);
+        myEnms[4].setZombieType(myEnms[4].FAST);
 
         for (int i = 0; i < 5; i++)
         {

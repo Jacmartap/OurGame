@@ -168,6 +168,7 @@
     <ClCompile Include="scr\_GameManager.cpp" />
     <ClCompile Include="scr\_KbMs.cpp" />
     <ClCompile Include="scr\_LightSetup.cpp" />
+    <ClCompile Include="scr\_LoadShader.cpp" />
     <ClCompile Include="scr\_Model.cpp" />
     <ClCompile Include="scr\_ModelLoader.cpp" />
     <ClCompile Include="scr\_Player.cpp" />
@@ -188,6 +189,7 @@
     <ClInclude Include="inc\_GameManager.h" />
     <ClInclude Include="inc\_KbMs.h" />
     <ClInclude Include="inc\_LightSetup.h" />
+    <ClInclude Include="inc\_LoadShader.h" />
     <ClInclude Include="inc\_Model.h" />
     <ClInclude Include="inc\_ModelLoader.h" />
     <ClInclude Include="inc\_Player.h" />

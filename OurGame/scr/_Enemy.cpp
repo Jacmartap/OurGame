@@ -24,9 +24,16 @@ _Enemy::~_Enemy()
 
 void _Enemy::initEnms(const char* filename, const char* skin, int trigger)
 {
-	myTex[trigger].loadTexture(skin);
-	
-	Enms[trigger].modelInit(filename, myTex[trigger].tex);
+    if (!shaderInitialized)
+    {
+        myShader.initShader("shaders/v1.vs", "shaders/f1.fs");
+
+        shaderInitialized = true;   // Only load shader once per enemy object
+    }
+
+    myTex[trigger].loadTexture(skin);
+
+    Enms[trigger].modelInit(filename, myTex[trigger].tex);
 }
 
 void _Enemy::beginDeath()
@@ -43,6 +50,46 @@ void _Enemy::beginDeath()
     actionTrigger = DIE;
 
     Enms[DIE].resetAnimation();
+}
+
+void _Enemy::setZombieType(ZombieType newType)      // Stats for each enemy type currently in game - Kyle
+{
+    zombieType = newType;
+
+    switch (newType)
+    {
+    case REGULAR:
+        moveSpeed = 2.0f;
+        attackRange = 1.0f;
+        attackDuration = 4.0f;
+        attackHitTime = 1.7f;
+        aggroDistance = 5.0f;
+        break;
+
+    case FAST:
+        moveSpeed = 4.5f;
+        attackRange = 1.0f;
+        attackDuration = 4.0f;
+        attackHitTime = 1.7f;
+        aggroDistance = 7.0f;
+        break;
+
+    case QUICK_ATTACK:
+        moveSpeed = 2.0f;
+        attackRange = 1.0f;
+        attackDuration = 2.2f;
+        attackHitTime = 0.7f;
+        aggroDistance = 5.0f;
+        break;
+
+    case LONG_RANGE:
+        moveSpeed = 2.0f;
+        attackRange = 2.0f;
+        attackDuration = 4.0f;
+        attackHitTime = 1.7f;
+        aggroDistance = 6.0f;
+        break;
+    }
 }
 
 void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled in enemy update code - kyle
@@ -75,8 +122,8 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-    float attackDistance = 1.0f;
-    float moveSpeed = 2.0f;
+    float attackDistance = attackRange;
+    //float moveSpeed = 2.0f;
 
     // ---------------------------------
     // CURRENT ATTACK
@@ -137,7 +184,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-
+    /*
     // ---------------------------------
     // START ATTACK
     // ---------------------------------
@@ -147,7 +194,12 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         attackTimer = 0.0f;
         hasDealtDamage = false;
 
-        actionTrigger = ATTACK;
+        if (zombieType == QUICK_ATTACK)
+            actionTrigger = FASTATTACK;
+        else if (zombieType == LONG_RANGE)
+            actionTrigger = LONGATTACK;
+        else
+            actionTrigger = ATTACK;
         Enms[ATTACK].resetAnimation();
 
         gm->audio->playSnd("sounds/Zombie_Attacking.mp3");
@@ -155,8 +207,32 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
         return;
     }
+    */
+    // ---------------------------------
+    // START ATTACK
+    // ---------------------------------
+    if (distance <= attackDistance)
+    {
+        isAttacking = true;
+        attackTimer = 0.0f;
+        hasDealtDamage = false;
 
+        int attackAnimation = ATTACK;
 
+        if (zombieType == QUICK_ATTACK)
+            attackAnimation = FASTATTACK;
+        else if (zombieType == LONG_RANGE)
+            attackAnimation = LONGATTACK;
+
+        actionTrigger = attackAnimation;
+        Enms[attackAnimation].resetAnimation();
+
+        gm->audio->playSnd("sounds/Zombie_Attacking.mp3");
+
+        return;
+    }
+
+    /*
     // ---------------------------------
     // CHASE PLAYER
     // ---------------------------------
@@ -164,9 +240,30 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
     // Switch to running animation
     if (actionTrigger != RUN)
     {
-        actionTrigger = RUN;
+        if (zombieType == FAST)
+            actionTrigger = CRAWL;
+        else
+            actionTrigger = RUN;
         gm->audio->playSnd("sounds/Zombie_Roar.mp3");
         Enms[RUN].resetAnimation();
+    }
+    */
+    // ---------------------------------
+    // CHASE PLAYER
+    // ---------------------------------
+
+    int runAnimation = RUN;
+
+    if (zombieType == FAST)
+        runAnimation = CRAWL;
+
+    // Switch to running animation only when needed
+    if (actionTrigger != runAnimation)
+    {
+        actionTrigger = runAnimation;
+        Enms[runAnimation].resetAnimation();
+
+        gm->audio->playSnd("sounds/Zombie_Roar.mp3");
     }
 
     if (distance <= 0.001f)
@@ -275,13 +372,39 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
 
 void _Enemy::drawEnms(float deltaT)
 {
-	glTranslatef(pos.x, pos.y, pos.z);
+    glTranslatef(pos.x, pos.y, pos.z);
 
-	glRotatef(rot.x, 1.0, 0.0, 0.0);
-	glRotatef(rot.y, 0.0, 1.0, 0.0);
-	glRotatef(rot.z, 0.0, 0.0, 1.0);
+    glRotatef(rot.x, 1.0f, 0.0f, 0.0f);
+    glRotatef(rot.y, 0.0f, 1.0f, 0.0f);
+    glRotatef(rot.z, 0.0f, 0.0f, 1.0f);
 
-	glScalef(eSize.x, eSize.y, eSize.z);
+    glScalef(eSize.x, eSize.y, eSize.z);
 
-	Enms[actionTrigger].display(deltaT);
+    glUseProgram(myShader.program);
+
+    GLint tintLocation =
+        glGetUniformLocation(myShader.program, "tintColor");
+
+    GLint textureLocation =
+        glGetUniformLocation(myShader.program, "myTexture");
+
+    glActiveTexture(GL_TEXTURE0);
+    glUniform1i(textureLocation, 0);
+
+    // Enemy shader colors here here, can be changed - Kyle
+    if (zombieType == REGULAR)
+        glUniform4f(tintLocation, 1.0f, 1.0f, 1.0f, 1.0f);
+
+    else if (zombieType == FAST)
+        glUniform4f(tintLocation, 1.0f, 0.3f, 0.3f, 1.0f);
+
+    else if (zombieType == QUICK_ATTACK)
+        glUniform4f(tintLocation, 1.0f, 0.8f, 0.2f, 1.0f);
+
+    else if (zombieType == LONG_RANGE)
+        glUniform4f(tintLocation, 0.3f, 0.5f, 1.0f, 1.0f);
+
+    Enms[actionTrigger].display(deltaT);
+
+    glUseProgram(0);
 }

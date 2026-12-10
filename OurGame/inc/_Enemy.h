@@ -3,8 +3,9 @@
 #include <_Common.h>
 #include <_Anim3D.h>
 #include <_TxtLoader.h>
+#include <_LoadShader.h>
 
-#define numActions 4
+#define numActions 7
 
 class _GameManager;
 
@@ -21,8 +22,14 @@ public:
 
 	_Anim3D Enms[numActions];
 	_TxtLoader myTex[numActions];
+	_LoadShader myShader;
+	bool shaderInitialized = false;	// Check if shader initialized already
 
-	enum EnemyState {IDLE, RUN, ATTACK, DIE};
+	enum EnemyState {IDLE, RUN, ATTACK, DIE, FASTATTACK, CRAWL, LONGATTACK};
+	enum ZombieType {REGULAR, FAST, QUICK_ATTACK, LONG_RANGE};
+
+	void setZombieType(ZombieType newType);
+	ZombieType zombieType = REGULAR;
 
 	vec3 pos;	// Position
 	vec3 rot;   // Rotate
@@ -40,6 +47,9 @@ public:
 	bool hasDealtDamage = false; // damage dealt check
 
 	float aggroDistance = 5.0f; // Distance that enemies will start chasing player
+
+	float moveSpeed = 2.0f;		// Enemy move speed
+	float attackRange = 1.0f;	// Enemy range when attacking
 
 	// Enemy death
 	void beginDeath();
