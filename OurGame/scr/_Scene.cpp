@@ -189,7 +189,7 @@ void _Scene::drawScene()
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
 
-    if (GM->currentState == GM->IN_GAME)
+    if (GM->currentState == GM->IN_GAME || GM->currentState == GM->PAUSED_GAME)
     {
         gluPerspective(45, aspectRatio, 0.1, 100.0);
     }
@@ -201,14 +201,18 @@ void _Scene::drawScene()
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 
-    if (GM->currentState == GM->IN_GAME)
+    if (GM->currentState == GM->IN_GAME || GM->currentState == GM->PAUSED_GAME)
     {
         myCam->des = GM->exoMan->pos; // Camera points to the camera at all times - Jacob
         myCam->des.y += 2.0;          // Puts camera a bit higher (don't change) - Jacob
+        
         myCam->SetupCam();
-        myCam->rotateXY();
-
-        myKbMs->keyPressed(GM->exoMan, myCam, GM, deltaT); // Added GM input for obstacle collision - Kyle
+        
+        if (GM->currentState == GM->IN_GAME)
+        {
+            myCam->rotateXY();
+            myKbMs->keyPressed(GM->exoMan, myCam, GM, deltaT); // Added GM input for obstacle collision - Kyle
+        }
     }
 
     myLight->placeLight();                  // Lighting gets placed - Jacob

@@ -555,11 +555,15 @@ void _KbMs::keyPressed(_GameManager* m)
 		}
 		else if (m->currentState == m->IN_GAME)
 		{
+			m->audio->playSnd("sounds/Pause.mp3");
+
 			m->currentState = m->PAUSED_GAME;
 			m->currentScreen = m->paused;
 		}
 		else if (m->currentState == m->PAUSED_GAME)
 		{
+			m->audio->playSnd("sounds/Unpause.mp3");
+
 			m->currentState = m->IN_GAME;
 			m->currentScreen = m->gameBG;
 		}

@@ -159,7 +159,24 @@ void _GameManager::activateMenu(float x, float y, float deltaT)     // Altered t
 
     case PAUSED_GAME:
         gameActive = false;
+        doGameplay(deltaT);
+
+        glMatrixMode(GL_PROJECTION);
+
+        glPushMatrix();
+        glLoadIdentity();
+        glOrtho(-x / y, x / y, -1.0, 1.0, -20.0, 20.0);
+        glMatrixMode(GL_MODELVIEW);
+        
+        glPushMatrix();
+        glLoadIdentity();
         pausePopup->drawQuad();
+        glPopMatrix();
+        
+        glMatrixMode(GL_PROJECTION);
+        glPopMatrix();
+
+        glMatrixMode(GL_MODELVIEW);
         break;
 
     case IN_GAME:
@@ -460,7 +477,7 @@ void _GameManager::resetDoorPosition()
         myDoor3->pos = { 9.5, 0.0, 3.5 };
         myDoor3->doorLeftCollision->pos = { 8.7, 0.0, 3.5 };
         myDoor3->doorRightCollision->pos = { 10.3, 0.0, 3.5 };
-        myDoor3->doorEnd->pos = { 9.5, 0.0, 3.1 };
+        myDoor3->doorEnd->pos = { 9.5, 0.0, 3.7 };
     }
 }
 
@@ -478,96 +495,23 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 {
     if (gameActive == true)
     {
-        // Put appropiate skybox - Jacob
-        if (levelID == 1)
-        {
-            mySky->drawSkyBox();
-        }
-        else if (levelID == 2)
-        {
-            mySky2->drawSkyBox();
-        }
-        else if (levelID == 3)
-        {
-            mySky3->drawSkyBox();
-        }
-
-
         if (exoMan->updatePunch(deltaT))
         {
             playerPunch(exoMan);
         }
 
-        glPushMatrix();                         // Start grouping matrix
-        exoMan->drawPlayer(deltaT);
-        glPopMatrix();                          // End grouping matrix
-
-        // Draw the selected level
-        if (levelID == 1)
-        {
-            glPushMatrix();
-            myDoor->drawDoor(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            lv1floor->drawModel();
-            lv1crate1->drawModel();
-            lv1crate2->drawModel();
-            lv1crate3->drawModel();
-            glPopMatrix();
-        }
-        else if (levelID == 2)
-        {
-            glPushMatrix();
-            myDoor2->drawDoor(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            lv2floor->drawModel();
-            lv2wall1->drawModel();
-            lv2wall2->drawModel();
-            lv2wall3->drawModel();
-            lv2crate1->drawModel();
-            lv2crate2->drawModel();
-            lv2crate3->drawModel();
-            glPopMatrix();
-        }
-        else if (levelID == 3)
-        {
-            glPushMatrix();
-            myDoor3->drawDoor(deltaT);
-            glPopMatrix();
-
-            glPushMatrix();
-            lv3floor->drawModel();
-            lv3wall1->drawModel();
-            lv3wall2->drawModel();
-            lv3wall3->drawModel();
-            lv3crate1->drawModel();
-            lv3crate2->drawModel();
-            lv3crate3->drawModel();
-            lv3crate4->drawModel();
-            lv3crate5->drawModel();
-            glPopMatrix();
-        }
-
-        // Update and draw all active enemies
         for (int i = 0; i < numEnms; i++)
         {
             if (myEnms[i].active)
             {
                 myEnms[i].update(deltaT, exoMan->pos, this);
-
-                glPushMatrix();
-                myEnms[i].drawEnms(deltaT);
-                glPopMatrix();
             }
         }
 
         if (doorEntered)
         {
-            currentState = BEAT_LEVEL;
             audio->playSnd("sounds/Win.mp3");
+            currentState = BEAT_LEVEL;
         }
 
         if (!exoMan->isLive && !deathScreenStarted)     // manually delay death screen so player death animation plays out - Kyle
@@ -582,6 +526,8 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
             if (deathScreenTimer >= deathScreenDelay)
             {
+                audio->playSnd("sounds/Lose.mp3");
+                
                 currentState = LOST_LEVEL;
                 currentScreen = lostLevel;
 
@@ -589,7 +535,127 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
                 deathScreenTimer = 0.0f;
             }
         }
+
     }
+
+
+
+    // Put appropiate skybox - Jacob
+    if (levelID == 1)
+    {
+        mySky->drawSkyBox();
+    }
+    else if (levelID == 2)
+    {
+        mySky2->drawSkyBox();
+    }
+    else if (levelID == 3)
+    {
+        mySky3->drawSkyBox();
+    }
+
+
+    glPushMatrix();                         // Start grouping matrix
+    if (currentState == PAUSED_GAME)
+    {
+        exoMan->drawPlayer(0);
+    }
+    else
+    {
+        exoMan->drawPlayer(deltaT);
+    }
+    glPopMatrix();                          // End grouping matrix
+
+    // Draw the selected level
+    if (levelID == 1)
+    {
+        glPushMatrix();
+        if (currentState == PAUSED_GAME)
+        {
+            myDoor->drawDoor(0);
+        }
+        else
+        {
+            myDoor->drawDoor(deltaT);
+        }
+        glPopMatrix();
+
+
+        glPushMatrix();
+        lv1floor->drawModel();
+        lv1crate1->drawModel();
+        lv1crate2->drawModel();
+        lv1crate3->drawModel();
+        glPopMatrix();
+    }
+    else if (levelID == 2)
+    {
+        glPushMatrix();
+        if (currentState == PAUSED_GAME)
+        {
+            myDoor2->drawDoor(0);
+        }
+        else
+        {
+            myDoor2->drawDoor(deltaT);
+        }
+        glPopMatrix();
+
+
+        glPushMatrix();
+        lv2floor->drawModel();
+        lv2wall1->drawModel();
+        lv2wall2->drawModel();
+        lv2wall3->drawModel();
+        lv2crate1->drawModel();
+        lv2crate2->drawModel();
+        lv2crate3->drawModel();
+        glPopMatrix();
+    }
+    else if (levelID == 3)
+    {
+        glPushMatrix();
+        if (currentState == PAUSED_GAME)
+        {
+            myDoor3->drawDoor(0);
+        }
+        else
+        {
+            myDoor3->drawDoor(deltaT);
+        }
+        glPopMatrix();
+
+
+        glPushMatrix();
+        lv3floor->drawModel();
+        lv3wall1->drawModel();
+        lv3wall2->drawModel();
+        lv3wall3->drawModel();
+        lv3crate1->drawModel();
+        lv3crate2->drawModel();
+        lv3crate3->drawModel();
+        lv3crate4->drawModel();
+        lv3crate5->drawModel();
+        glPopMatrix();
+    }
+
+    for (int i = 0; i < numEnms; i++)
+    {
+        if (myEnms[i].active)
+        {
+            glPushMatrix();
+            if (currentState == PAUSED_GAME)
+            {
+                myEnms[i].drawEnms(0);
+            }
+            else
+            {
+                myEnms[i].drawEnms(deltaT);
+            }
+            glPopMatrix();
+        }
+    }
+
 }
 //////////////////////////////////////////////////////////////////////////////////////////////
 
