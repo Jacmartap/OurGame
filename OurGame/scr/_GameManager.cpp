@@ -250,6 +250,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
             currentState = MAIN_MENU;
             currentScreen = mainMenu;
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
             lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
         }
@@ -292,6 +293,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
             placeCameraBack(c);
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Apocalyptic Echoes - Jimena Contreras.mp3");
             lastTrack = "sounds/Apocalyptic Echoes - Jimena Contreras.mp3";
         }
@@ -308,6 +310,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
             placeCameraBack(c);
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Surface of the Moon - John Patitucci.mp3");
             lastTrack = "sounds/Surface of the Moon - John Patitucci.mp3";
         }
@@ -324,6 +327,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
 
             placeCameraBack(c);
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Final Boss Battle - Rod Kim.mp3");
             lastTrack = "sounds/Final Boss Battle - Rod Kim.mp3";
         }
@@ -340,6 +344,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
             currentState = MAIN_MENU;
             currentScreen = mainMenu;
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
             lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
         }
@@ -356,6 +361,7 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
             currentState = MAIN_MENU;
             currentScreen = mainMenu;
 
+            audio->engine->setSoundVolume(0.4);
             audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
             lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
         }
@@ -475,10 +481,10 @@ void _GameManager::resetDoorPosition()
 
     if (levelID == 1)
     {
-        myDoor->pos = { 0.0, -0.1, -18.5 };
-        myDoor->doorLeftCollision->pos = { -0.8, -0.1, -18.5 };
-        myDoor->doorRightCollision->pos = { 0.8, -0.1, -18.5 };
-        myDoor->doorEnd->pos = { 0.0, -0.1, -18.7 };
+        myDoor->pos = { 0.0, 0.0, -18.5 };
+        myDoor->doorLeftCollision->pos = { -0.8, 0.0, -18.5 };
+        myDoor->doorRightCollision->pos = { 0.8, 0.0, -18.5 };
+        myDoor->doorEnd->pos = { 0.0, 0.0, -18.7 };
     }
     else if (levelID == 2)
     {
@@ -525,6 +531,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
         if (doorEntered)
         {
+            audio->engine->setSoundVolume(1.0);
             audio->playSnd("sounds/Win.mp3");
             currentState = BEAT_LEVEL;
         }
@@ -541,6 +548,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
             if (deathScreenTimer >= deathScreenDelay)
             {
+                audio->engine->setSoundVolume(1.0);
                 audio->playSnd("sounds/Lose.mp3");
                 
                 currentState = LOST_LEVEL;

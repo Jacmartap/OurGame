@@ -171,6 +171,7 @@
     <ClCompile Include="scr\_LoadShader.cpp" />
     <ClCompile Include="scr\_Model.cpp" />
     <ClCompile Include="scr\_ModelLoader.cpp" />
+    <ClCompile Include="scr\_Particles.cpp" />
     <ClCompile Include="scr\_Player.cpp" />
     <ClCompile Include="scr\_PRLX.cpp" />
     <ClCompile Include="scr\_Quad.cpp" />
@@ -192,6 +193,7 @@
     <ClInclude Include="inc\_LoadShader.h" />
     <ClInclude Include="inc\_Model.h" />
     <ClInclude Include="inc\_ModelLoader.h" />
+    <ClInclude Include="inc\_Particles.h" />
     <ClInclude Include="inc\_Player.h" />
     <ClInclude Include="inc\_PRLX.h" />
     <ClInclude Include="inc\_Quad.h" />

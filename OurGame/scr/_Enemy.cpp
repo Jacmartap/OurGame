@@ -61,33 +61,33 @@ void _Enemy::setZombieType(ZombieType newType)      // Stats for each enemy type
     case REGULAR:
         moveSpeed = 2.0f;
         attackRange = 1.0f;
-        attackDuration = 4.0f;
-        attackHitTime = 1.7f;
+        attackDuration = 3.0f;
+        attackHitTime = 1.6f;
         aggroDistance = 5.0f;
         break;
 
     case FAST:
         moveSpeed = 4.5f;
         attackRange = 1.0f;
-        attackDuration = 4.0f;
-        attackHitTime = 1.7f;
-        aggroDistance = 7.0f;
+        attackDuration = 3.0f;
+        attackHitTime = 1.6f;
+        aggroDistance = 5.0f;
         break;
 
     case QUICK_ATTACK:
         moveSpeed = 2.0f;
         attackRange = 1.0f;
-        attackDuration = 2.2f;
+        attackDuration = 1.8f;
         attackHitTime = 0.7f;
         aggroDistance = 5.0f;
         break;
 
     case LONG_RANGE:
         moveSpeed = 2.0f;
-        attackRange = 2.0f;
-        attackDuration = 4.0f;
-        attackHitTime = 1.7f;
-        aggroDistance = 6.0f;
+        attackRange = 1.7f;
+        attackDuration = 1.9f;
+        attackHitTime = 0.85f;
+        aggroDistance = 7.5f;
         break;
     }
 }

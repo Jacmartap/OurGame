@@ -111,7 +111,7 @@ class _GameManager
         int levelID = 1;    // Determines what objects to use and where to place them - Jacob
 
         ///////////////////////////////////////// Level 1 /////////////////////////////////////////////////
-        _Model* lv1floor = new _Model(0.0, -3.1, -9.0, 10.0, 3.0, 10.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);
+        _Model* lv1floor = new _Model(0.0, -3.0, -9.0, 10.0, 3.0, 10.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);
 
         _Model* lv1crate1 = new _Model(0.0, 1.0, -5.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0);
         _Model* lv1crate2 = new _Model(-5.0, 1.0, -12.0, 1.0, 1.0, 1.0, 0.0, 45.0, 0.0, 1.0, 1.0, 1.0, 1.0);

@@ -496,6 +496,7 @@ void _KbMs::keyPressed(_GameManager* m)
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
 
+			m->audio->engine->setSoundVolume(0.4);
 			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
 			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}
@@ -514,6 +515,7 @@ void _KbMs::keyPressed(_GameManager* m)
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
 
+			m->audio->engine->setSoundVolume(0.4);
 			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
 			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}
@@ -522,6 +524,7 @@ void _KbMs::keyPressed(_GameManager* m)
 			m->currentState = m->MAIN_MENU;
 			m->currentScreen = m->mainMenu;
 
+			m->audio->engine->setSoundVolume(0.4);
 			m->audio->playMusic("sounds/Dead Wrong - Jeremy Blake.mp3");
 			m->lastTrack = "sounds/Dead Wrong - Jeremy Blake.mp3";
 		}

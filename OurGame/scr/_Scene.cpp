@@ -100,8 +100,10 @@ GLint _Scene::initGL()
         GM->myEnms[i].initEnms("models/Zombie/Zombie_Running.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].RUN);
         GM->myEnms[i].initEnms("models/Zombie/Zombie_Attack.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].ATTACK);
         GM->myEnms[i].initEnms("models/Zombie/Zombie_Die.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].DIE);
+        GM->myEnms[i].initEnms("models/Zombie/Zombie_Fast_Attack.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].FASTATTACK);
+        GM->myEnms[i].initEnms("models/Zombie/Zombie_Crawl.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].CRAWL);
+        GM->myEnms[i].initEnms("models/Zombie/Zombie_Long_Attack.fbx", "models/Zombie/BODY_DiffuseQ.png", GM->myEnms[i].LONGATTACK);
 
-        //GM->myEnms[i].actionTrigger = (2);
         GM->myEnms[i].actionTrigger = GM->myEnms[i].IDLE;
     }
 
