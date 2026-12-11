@@ -63,30 +63,34 @@ void _Enemy::setZombieType(ZombieType newType)      // Stats for each enemy type
         attackRange = 1.0f;
         attackDuration = 3.0f;
         attackHitTime = 1.6f;
+        attackReach = 1.0f;
         aggroDistance = 5.0f;
         break;
 
     case FAST:
-        moveSpeed = 4.5f;
+        moveSpeed = 4.8f;
         attackRange = 1.0f;
         attackDuration = 3.0f;
         attackHitTime = 1.6f;
+        attackReach = 1.0f;
         aggroDistance = 5.0f;
         break;
 
     case QUICK_ATTACK:
-        moveSpeed = 2.0f;
-        attackRange = 1.0f;
+        moveSpeed = 3.0f;
+        attackRange = 1.4f;
         attackDuration = 1.8f;
         attackHitTime = 0.7f;
+        attackReach = 1.4f;
         aggroDistance = 5.0f;
         break;
 
     case LONG_RANGE:
-        moveSpeed = 2.0f;
-        attackRange = 1.7f;
+        moveSpeed = 3.0f;
+        attackRange = 3.2f;
         attackDuration = 1.9f;
-        attackHitTime = 0.85f;
+        attackHitTime = 0.80f;
+        attackReach = 1.84f;
         aggroDistance = 7.5f;
         break;
     }
@@ -122,7 +126,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-    float attackDistance = attackRange;
+    //float attackDistance = attackRange;
     //float moveSpeed = 2.0f;
 
     // ---------------------------------
@@ -148,7 +152,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
             // Only damage if zombie is alive and player is still in range.
             if (active && !isDead &&
                 gm->exoMan->isLive &&
-                hitDistance <= attackDistance)
+                hitDistance <= attackReach)
             {
                 gm->exoMan->die();
             }
@@ -184,34 +188,11 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-    /*
+
     // ---------------------------------
     // START ATTACK
     // ---------------------------------
-    if (distance <= attackDistance) // Start attacking when in attack distance range
-    {
-        isAttacking = true;
-        attackTimer = 0.0f;
-        hasDealtDamage = false;
-
-        if (zombieType == QUICK_ATTACK)
-            actionTrigger = FASTATTACK;
-        else if (zombieType == LONG_RANGE)
-            actionTrigger = LONGATTACK;
-        else
-            actionTrigger = ATTACK;
-        Enms[ATTACK].resetAnimation();
-
-        gm->audio->playSnd("sounds/Zombie_Attacking.mp3");
-        //gm->exoMan->die();
-
-        return;
-    }
-    */
-    // ---------------------------------
-    // START ATTACK
-    // ---------------------------------
-    if (distance <= attackDistance)
+    if (distance <= attackRange)
     {
         isAttacking = true;
         attackTimer = 0.0f;
@@ -232,22 +213,7 @@ void _Enemy::update(float deltaT, vec3& playerPos, _GameManager* gm) // Filled i
         return;
     }
 
-    /*
-    // ---------------------------------
-    // CHASE PLAYER
-    // ---------------------------------
 
-    // Switch to running animation
-    if (actionTrigger != RUN)
-    {
-        if (zombieType == FAST)
-            actionTrigger = CRAWL;
-        else
-            actionTrigger = RUN;
-        gm->audio->playSnd("sounds/Zombie_Roar.mp3");
-        Enms[RUN].resetAnimation();
-    }
-    */
     // ---------------------------------
     // CHASE PLAYER
     // ---------------------------------

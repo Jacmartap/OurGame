@@ -49,7 +49,8 @@ public:
 	float aggroDistance = 5.0f; // Distance that enemies will start chasing player
 
 	float moveSpeed = 2.0f;		// Enemy move speed
-	float attackRange = 1.0f;	// Enemy range when attacking
+	float attackRange = 1.0f;	// Enemy range when starting attack
+	float attackReach = 1.0f;   // Enemy attack's reach distance
 
 	// Enemy death
 	void beginDeath();

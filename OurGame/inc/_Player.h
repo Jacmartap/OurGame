@@ -46,7 +46,7 @@ public:
 
 	// Makes player punch hit at certain time - Kyle
 	bool updatePunch(float deltaT);
-	float punchHitTime = 0.25f;
+	float punchHitTime = 0.35f;
 	bool punchHitChecked = false;
 	float punchElapsed = 0.0f;
 
