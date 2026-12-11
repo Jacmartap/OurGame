@@ -4,11 +4,11 @@
 #include<iostream>
 #include<gl/GL.h>
 #include<time.h>
-#include<math.h>
-#include<fstream>
+#include <math.h>
+#include <fstream>
 #include <stdlib.h>
-#include<SOIL.h>
-#include<SNDS/irrKlang.h>
+#include <SOIL.h>
+#include <SNDS/irrKlang.h>
 #include <cstdlib>
 
 #pragma comment(lib, "irrKlang.lib") // link dlls and libs
