@@ -73,7 +73,7 @@ void _Enemy::setZombieType(ZombieType newType)      // Stats for each enemy type
         attackDuration = 3.0f;
         attackHitTime = 1.6f;
         attackReach = 1.0f;
-        aggroDistance = 5.0f;
+        aggroDistance = 5.5f;
         break;
 
     case QUICK_ATTACK:
@@ -91,7 +91,7 @@ void _Enemy::setZombieType(ZombieType newType)      // Stats for each enemy type
         attackDuration = 1.9f;
         attackHitTime = 0.80f;
         attackReach = 1.84f;
-        aggroDistance = 7.5f;
+        aggroDistance = 6.0f;
         break;
     }
 }

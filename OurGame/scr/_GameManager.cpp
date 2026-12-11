@@ -401,12 +401,16 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[0].pos = { -3.0, 0.0, -7.5 };
         myEnms[1].pos = { 3.0, 0.0, -7.5 };
         myEnms[2].pos = { 0.0, 0.0, -12.0 };
+        myEnms[3].pos = { -8.0, 0.0, -15.0 };
+        myEnms[4].pos = { 8.0, 0.0, -15.0 };
 
         myEnms[0].setZombieType(myEnms[0].REGULAR);
         myEnms[1].setZombieType(myEnms[1].REGULAR);
         myEnms[2].setZombieType(myEnms[2].FAST);
+        myEnms[3].setZombieType(myEnms[3].REGULAR);
+        myEnms[4].setZombieType(myEnms[4].REGULAR);
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 5; i++)
         {
             myEnms[i].active = true;
         }
@@ -416,33 +420,49 @@ void _GameManager::resetEnemyPositions() //Note: needs to be above doGameplay();
         myEnms[0].pos = { 10.0, 0.0, -1.0 };
         myEnms[1].pos = { -2.0, 0.0, -9.5 };
         myEnms[2].pos = { 5.0, 0.0, -16.0 };
-        myEnms[3].pos = { -7.0, 0.0, -16.0 };
+        myEnms[3].pos = { -7.0, 0.0, -17.0 };
+        myEnms[4].pos = { -9.0, 0.0, -4.0 };
+        myEnms[5].pos = { -8.0, 0.0, -6.0 };
+        myEnms[6].pos = { -2.0, 0.0, -8.5 };
 
         myEnms[0].setZombieType(myEnms[0].FAST);
-        myEnms[1].setZombieType(myEnms[1].REGULAR);
+        myEnms[1].setZombieType(myEnms[1].QUICK_ATTACK);
         myEnms[2].setZombieType(myEnms[2].QUICK_ATTACK);
-        myEnms[3].setZombieType(myEnms[3].QUICK_ATTACK);
+        myEnms[3].setZombieType(myEnms[3].LONG_RANGE);
+        myEnms[4].setZombieType(myEnms[4].REGULAR);
+        myEnms[5].setZombieType(myEnms[5].FAST);
+        myEnms[6].setZombieType(myEnms[6].QUICK_ATTACK);
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 7; i++)
         {
             myEnms[i].active = true;
         }
     }
     else if (levelID == 3)
     {
-        myEnms[0].pos = { -6.0, 0.0, -1.0 };
-        myEnms[1].pos = { -3.0, 0.0, -3.0 };
+        myEnms[0].pos = { -6.0, 0.0, -2.0 };
+        myEnms[1].pos = { -4.0, 0.0, -5.0 };
         myEnms[2].pos = { 0.0, 0.0, -14.0 };
         myEnms[3].pos = { -6.0, 0.0, -18.0 };
-        myEnms[4].pos = { 9.5, 0.0, 1.0 };
+        myEnms[4].pos = { 11.5, 0.0, 1.0 };
+        myEnms[5].pos = { -8.0, 0.0, -2.0 };
+        myEnms[6].pos = { 2.0, 0.0, -6.0 };
+        myEnms[7].pos = { 12.5, 0.0, 0.0 };
+        myEnms[8].pos = { 10.5, 0.0, 0.0 };
+        myEnms[9].pos = { 11.5, 0.0, 0.0 };
 
         myEnms[0].setZombieType(myEnms[0].QUICK_ATTACK);
         myEnms[1].setZombieType(myEnms[1].QUICK_ATTACK);
         myEnms[2].setZombieType(myEnms[2].LONG_RANGE);
         myEnms[3].setZombieType(myEnms[3].FAST);
         myEnms[4].setZombieType(myEnms[4].LONG_RANGE);
+        myEnms[5].setZombieType(myEnms[5].REGULAR);
+        myEnms[6].setZombieType(myEnms[6].FAST);
+        myEnms[7].setZombieType(myEnms[7].LONG_RANGE);
+        myEnms[8].setZombieType(myEnms[8].LONG_RANGE);
+        myEnms[9].setZombieType(myEnms[9].FAST);
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 10; i++)
         {
             myEnms[i].active = true;
         }

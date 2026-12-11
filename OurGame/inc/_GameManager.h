@@ -12,7 +12,7 @@
 #include <_EndDoor.h>
 #include <vector>
 
-#define numEnms 5
+#define numEnms 10
 
 class _GameManager
 {

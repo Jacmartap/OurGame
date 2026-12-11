@@ -16,7 +16,7 @@
 #include <chrono>
 #include<_LoadShader.h>
 
-#define numEnms 5
+#define numEnms 10
 
 class _Scene
 {
