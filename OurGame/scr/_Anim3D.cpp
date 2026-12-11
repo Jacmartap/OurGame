@@ -29,7 +29,7 @@ _Anim3D::~_Anim3D()
     delete myTex;
 }
 
-void _Anim3D::modelInit(const char* fileName, GLuint ID) {
+void _Anim3D::modelInit(const char* fileName, GLuint ID) { 
     scene = aiImportFile(fileName,
         aiProcess_Triangulate |
         aiProcess_GenSmoothNormals |
@@ -43,7 +43,7 @@ void _Anim3D::modelInit(const char* fileName, GLuint ID) {
         return;
     }
 
-    cout << ".";
+    cout << "\033[31m.\033[0m";
 
     // --- Generate VBOs for each Mesh ---
     meshVBOs.resize(scene->mNumMeshes);

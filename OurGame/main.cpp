@@ -324,6 +324,9 @@ int WINAPI WinMain(
 		fullscreen = FALSE;			    // Windowed Mode
 	}
 
+	cout << endl;
+	cout << "\033[31mLoading\033[0m";
+
 	// Create Our OpenGL Window
 
 	if (!CreateGLWindow(name, fullscreenWidth, fullscreenHeight, 256, fullscreen))

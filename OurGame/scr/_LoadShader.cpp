@@ -22,7 +22,7 @@ void _LoadShader::loadFile(const char* fileName, string& str)
             str += tmp;
             str += '\n';
         } //end of while
-        cout << str << endl; // for the debug
+        //cout << str << endl; // for the debug
     }
 }
 
@@ -41,7 +41,7 @@ unsigned int _LoadShader::loadShader(string& source, unsigned int mode)
 
     glGetShaderInfoLog(id, 1024, NULL, error);
 
-    cout << "Compile Status : \n" << error << endl;
+    cout << error;
 
     return id;
 }

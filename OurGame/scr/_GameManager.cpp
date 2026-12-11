@@ -337,8 +337,6 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
         break;
 
     case BEAT_LEVEL:
-        audio->stopMusic(lastTrack);
-
         if (mouseClicked)
         {
             currentState = MAIN_MENU;
@@ -354,8 +352,6 @@ void _GameManager::update(_Camera* c)     // Altered to use the new button colli
         break;
 
     case LOST_LEVEL:
-        audio->stopMusic(lastTrack);
-
         if (mouseClicked)
         {
             currentState = MAIN_MENU;
@@ -551,6 +547,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
         if (doorEntered)
         {
+            audio->stopMusic(lastTrack);
             audio->engine->setSoundVolume(1.0);
             audio->playSnd("sounds/Win.mp3");
             currentState = BEAT_LEVEL;
@@ -568,6 +565,7 @@ void _GameManager::doGameplay(float deltaT)     // Now displays the appropiate l
 
             if (deathScreenTimer >= deathScreenDelay)
             {
+                audio->stopMusic(lastTrack);
                 audio->engine->setSoundVolume(1.0);
                 audio->playSnd("sounds/Lose.mp3");
                 
